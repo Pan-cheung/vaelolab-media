@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Top,Jost Bold V,64,&H00EFF3F2,&H00EFF3F2,&H00213613,&H00213613,0,0,0,0,100,100,0,0,3,12,0,8,90,90,170,1
+Style: Lab,Jost Bold V,50,&H00213613,&H00213613,&H0069D2EB,&H0069D2EB,0,0,0,0,100,100,0,0,3,10,0,8,90,90,1300,1
+Style: Low,Jost Bold V,64,&H00EFF3F2,&H00EFF3F2,&H00213613,&H00213613,0,0,0,0,100,100,0,0,3,12,0,8,90,90,1460,1
+Style: Hook,Jost Bold V,80,&H00EFF3F2,&H00EFF3F2,&H00213613,&H00213613,0,0,0,0,100,100,0,0,3,18,0,8,90,90,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:03.90,Hook,,0,0,0,,Contractor coming?\N{\c&H0069D2EB&}Draw it first.
+Dialogue: 0,0:00:03.90,0:00:05.80,Top,,0,0,0,,Open excalidraw.com.
+Dialogue: 0,0:00:05.80,0:00:07.56,Top,,0,0,0,,We didn't make an account.
+Dialogue: 0,0:00:07.56,0:00:09.97,Top,,0,0,0,,Tap the rectangle and drag out the room.
+Dialogue: 0,0:00:09.97,0:00:12.14,Top,,0,0,0,,Drag a smaller box for the counter.
+Dialogue: 0,0:00:12.14,0:00:16.13,Top,,0,0,0,,Pick the text tool and label it, then the door and the fridge.
+Dialogue: 0,0:00:16.13,0:00:18.36,Top,,0,0,0,,Add an arrow so they see the way in.
+Dialogue: 0,0:00:18.36,0:00:22.51,Top,,0,0,0,,Open the menu, tap Export image, then PNG.
+Dialogue: 0,0:00:22.51,0:00:24.61,Top,,0,0,0,,Text that picture to your contractor.
+Dialogue: 0,0:00:24.61,0:00:29.87,Low,,0,0,0,,The catch: the free plan gives you one scene, and it lives in your browser's storage.
+Dialogue: 0,0:00:29.87,0:00:34.28,Top,,0,0,0,,Excalidraw warns that storage can be cleared, so save a copy.
+Dialogue: 0,0:00:34.28,0:00:40.24,Low,,0,0,0,,Cloud saves and more scenes need Plus, at US$6 a user a month on yearly billing.
+Dialogue: 0,0:00:40.24,0:00:43.60,Top,,0,0,0,,Send this to the café owner moving the counter before the holidays.
+Dialogue: 1,0:00:24.61,0:00:29.87,Lab,,0,0,0,,Free: 1 scene, saved in your browser
+Dialogue: 1,0:00:34.28,0:00:40.24,Lab,,0,0,410,,Plus: US$6 a user a month, yearly
