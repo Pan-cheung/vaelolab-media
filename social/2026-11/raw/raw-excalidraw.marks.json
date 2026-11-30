@@ -1,0 +1,116 @@
+{
+ "home_text": "Excalidraw\nYour drawings are saved in your browser's storage.\nBrowser storage can be cleared unexpectedly.\nSave your work to a file regularly to avoid losing it.\nOpen\nHelp\nLive collaboration...\nSign up",
+ "testids": [
+  "button-undo:276,544",
+  "button-redo:314,544",
+  "toolbar-hand:18,590",
+  "toolbar-selection:59,590",
+  "toolbar-freedraw:100,590",
+  "toolbar-eraser:141,590",
+  "toolbar-rectangle:183,590",
+  "toolbar-arrow:224,590",
+  "toolbar-text:265,590",
+  "dropdown-menu-button:306,590",
+  "main-menu-trigger:12,12"
+ ],
+ "start": 7.469,
+ "tool_rect1_box": {
+  "x": 182.5625,
+  "y": 590,
+  "width": 36,
+  "height": 36
+ },
+ "tool_rect1": 9.773,
+ "room": 11.283,
+ "tool_rect2_box": {
+  "x": 182.5625,
+  "y": 590,
+  "width": 36,
+  "height": 36
+ },
+ "tool_rect2": 12.709,
+ "counter": 14.017,
+ "tool_text1_box": {
+  "x": 264.84375,
+  "y": 590,
+  "width": 36,
+  "height": 36
+ },
+ "tool_text1": 15.199,
+ "label_counter": 17.534,
+ "tool_text2_box": {
+  "x": 264.84375,
+  "y": 590,
+  "width": 36,
+  "height": 36
+ },
+ "tool_text2": 18.612,
+ "label_door": 20.137,
+ "tool_text3_box": {
+  "x": 264.84375,
+  "y": 590,
+  "width": 36,
+  "height": 36
+ },
+ "tool_text3": 21.212,
+ "label_fridge": 22.966,
+ "tool_arrow_box": {
+  "x": 223.703125,
+  "y": 590,
+  "width": 36,
+  "height": 36
+ },
+ "tool_arrow": 24.057,
+ "arrow": 25.6,
+ "drawn": 27.353,
+ "menu_box": {
+  "x": 12,
+  "y": 12,
+  "width": 32,
+  "height": 32
+ },
+ "menu": 29.5,
+ "menu_text": "Excalidraw\nOpen\nSave to...\nExport image...\nLive collaboration...\nCommand palette\nFind on canvas\nHelp\nReset the canvas\nExcalidraw+\nGitHub\nFollow us\nDiscord chat\nSign up\nPreferences\nTheme\nEnglish\nBahasa Indonesia\nDeutsch\nEspañol\nEuskara\nFrançais\nItaliano\nMagyar\nNederlands\nNorsk bokmål\nNorsk nynorsk\nPolski\nPortuguês\nPortuguês Brasileiro\nRomână\nSlovenčina\nSlovenščina\nSvenska\nTürkçe\nČesky\nРусский\nУкраїнська\nעברית\nالعربية\nفارسی\nहिन्दी\n日本語\n简体中文\n繁體中文\n한국어\nCanvas background",
+ "export_image_box": {
+  "x": 20,
+  "y": 126,
+  "width": 216,
+  "height": 32
+ },
+ "export_image": 31.464,
+ "export_text": "Excalidraw\nExport image\nBackground\nDark mode\nEmbed scene\nScale\n1×\n2×\n3×\nPNG\nSVG\nCopy to clipboard",
+ "png": 49.936,
+ "closed": 54.809,
+ "pricing": 62.423,
+ "free_forever_box": {
+  "x": 32,
+  "y": 511.203125,
+  "width": 296,
+  "height": 22.390625
+ },
+ "free_forever": 63.533,
+ "one_scene_box": {
+  "x": 32,
+  "y": 614.59375,
+  "width": 296,
+  "height": 20
+ },
+ "one_scene": 65.899,
+ "cloud_box": {
+  "x": 32,
+  "y": 360.984375,
+  "width": 296,
+  "height": 20
+ },
+ "cloud": 69.449,
+ "plus_price_box": {
+  "x": 32,
+  "y": 229.59375,
+  "width": 296,
+  "height": 22.390625
+ },
+ "plus_price": 72.483,
+ "pricing_text": "Menu\nPricing made simple\nMonthly\nBilling frequency\nAnnually\n\nAll prices in USD\n\nFree solo\nFree\n\nFree forever\n\nFull editor functions\n1 infinite scene\nUnlimited collaborators\nGenerative AI, 10 requests a day\nExport to .png, .svg or 'save to file'\nNotion, Obsidian and other integrations\nLibraries\nE2EE locally in your browser\nOpen-source software for devs\nPlus\nPlus\n\n$6 a month per user\n\nEverything in Free +\n\nUnlimited scenes and folders\nSecurely saved on cloud\nAccess management\nSharing with edit/view rights\nRead-Only links & Embeds\nExport frames to .pdf and .pptx\nVoice hangouts & screensharing\nPresentations\nComments\nTeams management & collaboration\n100 AI requests a day, or bring your own key\nMCP and REST API (public beta)\nSOC 2 Type 2\nEncrypted at rest and in transit\nOSS for developers and contributors\nCheck out Github\nto create your own solution\n\nTrusted by the largest companies in the world\n\nExcalidraw vs. Excalidraw+\nChoose the right set of features for your needs.\n\nAll prices in USD\n\nFree\n\nFree forever\n\nPlus\n\n$6 a month per user\n\nCreate\nInfinite canvas\nFull editor features\nUnlimited scenes\nAutomatically sync to server\nQuick dashboard access\nPresentations\nImage uploads\nCompressed\nUp to 4k\nGenerate (AI)\nAI requests\n10 a day\n100 a day\nText to diagram\nWireframe to code\nMermaid to Excalidraw\nUnlimited\nUnlimited\nMCPnew\nPublic beta\nBring your own key (BYOK)new\nCollaborate\nInvite collaborators by link\nView-only access\nVoice hangout & screensharing\nComments\nLive real-time presentations\nTeams\nUser accounts\nSaved on cloud\nWorkspace Teams\nUser management\nOrganize into collections\nREST APInew\nPublic beta\nShare\nWith guests\nFor free\nFor free\nPNG, SVG, JSON 'save to file' export\nEmbeddable links/Readonly links\nPresentations as slides\nLive presentations\nPDF & PPTX export\nLibraries\nPublic libraries\nPersonal library\nStored in browser\nSaved on server\nWorkspace libraries\nsoon\nSearch in libraries\nsoon\nsoon\nFAQ\n\nFrequently asked questions related to Excalidraw+ pricing, billing and subscription.\n\nCan we pay for the subscription via bank transfer?\n\nNot at the moment. The only supported payment method is credit card payment.\n\nCan you prepare a price quote for us?\nDo I have to pay for every member within my workspace?\nCan I get any discount?\nI forgot to cancel my subscription. Can I get a refund?\nWhat happens to my scenes if I cancel my subscription?\nCan I have or be part of multiple workspaces?\nHow do I cancel my Excalidraw+ subscription?\nExcalidraw Whiteboard\nPlus\nPricing\ntwitter\ngithub\nlinkedin\nyoutube\nExplore\nBlog\nLibraries\nCommunity\nUse Cases\nSecurity & Compliance\nData Processing Agreement (DPA)\nDORA Addendum\nOSS NPM Package\nCLI\nTerms of Use\nPrivacy Policy\nStatus Page\nProduct\nHow to start\nFeatures\nAI\nFor Teams\nFor Education\nPricing\nRoadmap\nRelease Notes\nContact us\nsupport@excalidraw.com",
+ "end": 75.14,
+ "frames": 668
+}
