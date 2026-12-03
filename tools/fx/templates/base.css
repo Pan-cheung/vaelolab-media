@@ -1,0 +1,18 @@
+@font-face{font-family:Jost;src:url(jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+:root{--green:#133621;--gold:#f4d96c;--ink:#101a14;--paper:#f2f3ef;--muted:#9fb3a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Jost,sans-serif;color:var(--paper);background:var(--ink) url(bg-ink.jpg) center/cover no-repeat;-webkit-font-smoothing:antialiased}
+body.bg-green{background-image:url(bg-green.jpg)}
+body.alpha{background:transparent}
+.stage{position:absolute;inset:0}
+.logo{position:absolute;left:50%;transform:translateX(-50%)}
+.logo svg{width:100%;height:auto;display:block}
+.logo svg g{stroke:var(--paper)}
+.card{background:rgba(16,26,20,.94);border:2px solid var(--gold);border-radius:40px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+@keyframes shake{0%{transform:translate(0,0)}20%{transform:translate(-14px,8px)}40%{transform:translate(12px,-10px)}60%{transform:translate(-8px,6px)}80%{transform:translate(6px,-4px)}100%{transform:translate(0,0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideL{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+@keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}

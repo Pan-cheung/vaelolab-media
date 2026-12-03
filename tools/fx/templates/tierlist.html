@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.card{position:absolute;left:70px;right:70px;padding:44px 40px 40px}
+.head{margin-bottom:30px}
+.title{font-weight:700;font-size:60px;line-height:1.1;color:var(--paper)}
+.tag{font-weight:700;font-size:30px;margin-bottom:14px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.row{display:flex;align-items:stretch;gap:18px;margin-top:16px;border-radius:22px;padding:6px;border:3px solid transparent}
+.L{flex:0 0 140px;height:140px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:80px;color:var(--ink)}
+.items{flex:1;display:flex;flex-wrap:wrap;align-content:center;gap:12px;background:rgba(242,243,239,.06);border-radius:18px;padding:14px 16px;min-height:140px}
+.chip{background:var(--paper);color:var(--ink);font-weight:600;font-size:42px;line-height:1;padding:18px 26px;border-radius:999px;white-space:nowrap}
+.note{margin-top:26px;font-size:28px;color:var(--muted);font-weight:500}
+@keyframes flash{0%,100%{border-color:transparent;box-shadow:none}40%{border-color:var(--gold);box-shadow:0 0 40px rgba(244,217,108,.55)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
+.logo{bottom:150px;width:340px}
+</style></head><body><div class="stage" id="stage"><div class="card" id="card"></div><div class="logo" id="logo"></div></div>
+<script>
+const C=window.CFG;const card=document.getElementById('card');
+
+const COLORS={S:'#f4d96c',A:'#e9b45c',B:'#d6dea8',C:'#a9c79c',D:'#7fa58a',E:'#5f8470',F:'#4b6a5a'};
+card.innerHTML=`<div class="head"><div class="tag"></div><div class="title"></div></div>`;
+card.querySelector('.title').textContent=C.title;card.querySelector('.tag').textContent=C.tag??'Tier list';
+const t0=C.start??0.0;card.style.animation=`cardIn .35s cubic-bezier(.2,.8,.3,1) ${t0}s both`;
+let t=t0+.25,chipT=[];
+C.rows.forEach((r,i)=>{const row=document.createElement('div');row.className='row';
+  const L=document.createElement('div');L.className='L';L.textContent=r.tier;L.style.background=COLORS[r.tier]||'#f4d96c';
+  const it=document.createElement('div');it.className='items';row.append(L,it);card.appendChild(row);
+  const rd=t+i*.09;row.style.animation=`slideL .32s cubic-bezier(.2,.8,.3,1) ${rd}s both`;L.style.animation=`pop .3s ease-out ${rd+.08}s both`;
+  (r.items||[]).forEach((name,j)=>{const c=document.createElement('span');c.className='chip';c.textContent=name;it.appendChild(c);chipT.push([c,i,j])});
+});
+const rowsEnd=t+(C.rows.length-1)*.09+.35;
+// chips appear row by row, top to bottom
+let k=0;chipT.forEach(([c])=>{c.style.animation=`pop .28s ease-out ${rowsEnd+k*(C.chipGap??.12)}s both`;k++});
+const chipsEnd=rowsEnd+k*(C.chipGap??.12)+.2;
+const first=card.querySelector('.row');first.style.animation+=`,flash .7s ease-in-out ${chipsEnd}s both`;
+if(C.note){const n=document.createElement('div');n.className='note';n.textContent=C.note;n.style.animation=`fadeIn .4s ease-out ${chipsEnd}s both`;card.appendChild(n)}
+card.style.top=(C.top??Math.round((1920-card.offsetHeight)/2-60))+'px';
+if(C.logo!==false){document.getElementById('logo').innerHTML=window.LOGO}
+</script></body></html>

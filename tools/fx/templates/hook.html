@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.wrap{position:absolute;left:90px;right:90px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-weight:700;font-size:44px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:40px;opacity:0;opacity:1}
+.w{display:block;font-weight:800;line-height:.95;text-transform:uppercase;white-space:nowrap;transform-origin:30% 60%;opacity:0}
+.w.gold{color:var(--gold)}
+@keyframes slam{0%{opacity:0;transform:scale(2.8) rotate(-8deg)}60%{opacity:1;transform:scale(.94) rotate(1deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.line{align-self:stretch;height:14px;background:var(--gold);border-radius:7px;margin-top:46px;transform-origin:left;transform:scaleX(0)}
+.sub{font-weight:500;font-size:52px;line-height:1.25;margin-top:34px;color:var(--paper);opacity:0}
+.logo{bottom:150px;width:420px}
+</style></head><body><div class="stage" id="stage"><div class="wrap" id="wrap"></div><div class="logo" id="logo"></div></div>
+<script>
+const C=window.CFG;const wrap=document.getElementById('wrap');const stage=document.getElementById('stage');
+const t0=C.start??-0.26,gap=C.gap??0.16,dur=.26;
+if(C.top!=null){wrap.style.justifyContent='flex-start';wrap.style.paddingTop=C.top+'px';wrap.style.alignItems='center';wrap.style.textAlign='center'}
+if(C.kicker){const k=document.createElement('div');k.className='kicker';k.textContent=C.kicker;wrap.appendChild(k)}
+const shakes=[];
+C.words.forEach((w,i)=>{const e=document.createElement('span');e.className='w'+(i%2?' gold':'');e.textContent=w;wrap.appendChild(e);
+  let fs=C.maxSize??250;e.style.fontSize=fs+'px';while(e.scrollWidth>(C.maxWidth??900)&&fs>60){fs-=4;e.style.fontSize=fs+'px'}
+  const d=t0+i*gap;e.style.animation=`slam ${dur}s cubic-bezier(.2,.7,.3,1) ${d}s both`;shakes.push(`shake .18s linear ${d+dur*.55}s`)});
+stage.style.animation=shakes.join(',');
+const end=t0+(C.words.length-1)*gap+dur;
+const ln=document.createElement('div');ln.className='line';ln.style.animation=`drawX .4s cubic-bezier(.65,0,.35,1) ${end+.05}s both`;wrap.appendChild(ln);
+if(C.sub){const s=document.createElement('div');s.className='sub';s.textContent=C.sub;s.style.animation=`fadeUp .45s ease-out ${end+.3}s both`;wrap.appendChild(s)}
+if(C.logo!==false){document.getElementById('logo').innerHTML=window.LOGO}
+</script></body></html>

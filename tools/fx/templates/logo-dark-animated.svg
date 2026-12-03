@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802 112" width="802" height="112" role="img" aria-label="Vaelolab">
+<title>Vaelolab</title>
+<style>
+.s{stroke-dasharray:1 1;animation:d .7s cubic-bezier(.65,0,.35,1) both}
+#v{animation-delay:0s}#a1{animation-delay:.08s}#e1{animation-delay:.16s}#e2{animation-delay:.21s}#e3{animation-delay:.26s}
+#l1{animation-delay:.32s}#o{animation-delay:.4s}#l2{animation-delay:.48s}#a2{animation-delay:.56s}#b{animation-delay:.64s}
+@keyframes d{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.s{animation:none;stroke-dasharray:none}}
+</style>
+<defs><clipPath id="cap"><rect x="-20" y="0" width="830" height="100.0"/></clipPath></defs>
+<g transform="translate(6,6)" clip-path="url(#cap)" stroke="#1D1D1F" stroke-width="9.0" fill="none" stroke-linecap="butt">
+<polyline id="v" class="s" pathLength="1" points="-4.06,-25.00 41.00,100.00 86.06,-25.00" fill="none" stroke-linejoin="miter" stroke-miterlimit="20"/><polyline id="a1" class="s" pathLength="1" points="107.94,125.00 153.00,0.00 198.06,125.00" fill="none" stroke-linejoin="miter" stroke-miterlimit="20"/><line id="e1" class="s" pathLength="1" x1="224.0" y1="4.5" x2="284.0" y2="4.5"/><line id="e2" class="s" pathLength="1" x1="231.0" y1="50.0" x2="277.0" y2="50.0"/><line id="e3" class="s" pathLength="1" x1="224.0" y1="95.5" x2="284.0" y2="95.5"/><polyline id="l1" class="s" pathLength="1" points="318.5,-5 318.5,95.5 370.0,95.5" fill="none" stroke-linejoin="miter"/><circle id="o" class="s" pathLength="1" cx="450.0" cy="50.0" r="45.5" fill="none" transform="rotate(-90 450 50)"/><polyline id="l2" class="s" pathLength="1" points="534.5,-5 534.5,95.5 586.0,95.5" fill="none" stroke-linejoin="miter"/><polyline id="a2" class="s" pathLength="1" points="611.94,125.00 657.00,0.00 702.06,125.00" fill="none" stroke-linejoin="miter" stroke-miterlimit="20"/><path id="b" class="s" pathLength="1" d="M732.5,-5 V105.0 M732.5,4.5 H761.25 A22.75,22.75 0 0 1 761.25,50.0 H732.5 M732.5,50.0 H767.25 A22.75,22.75 0 0 1 767.25,95.5 H732.5" fill="none" stroke-linejoin="miter"/>
+</g>
+</svg>

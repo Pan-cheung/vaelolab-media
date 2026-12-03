@@ -1,0 +1,5 @@
+{"duration":6.5,"title":"Caption test","tag":"Demo","aiName":"AI assistant",
+ "messages":[{"from":"me","text":"Write an Instagram caption for my bakery's new sourdough. Keep it short."},
+ {"from":"ai","text":"Fresh out of the oven: our new sourdough. Crackly crust, soft middle, gone by noon. Come early."},
+ {"from":"me","text":"Make it sound more local."},
+ {"from":"ai","text":"Your neighbourhood sourdough just landed. Baked here this morning. Grab a loaf before lunch."}]}

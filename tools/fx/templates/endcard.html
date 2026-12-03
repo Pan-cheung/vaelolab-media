@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.logo{top:740px;width:820px}
+.acct{position:absolute;left:80px;right:80px;top:1040px;padding:40px 40px;display:flex;align-items:center;gap:30px}
+.av{flex:0 0 150px;height:150px;border-radius:50%;background:var(--green);border:4px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.av svg{width:80px;height:80px}
+.nm{flex:1;min-width:0}
+.name{font-weight:700;font-size:54px;line-height:1.1}
+.handle{font-weight:500;font-size:36px;color:var(--muted);margin-top:6px}
+.btn{position:relative;flex:0 0 auto;width:250px;height:96px;border-radius:999px;background:var(--gold);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:40px;color:var(--ink)}
+.btn span{position:absolute}
+.btn .s2{color:var(--gold);opacity:0}
+@keyframes btnOff{to{background:transparent}}
+@keyframes out{to{opacity:0}}@keyframes in{to{opacity:1}}
+@keyframes press{0%,100%{transform:scale(1)}40%{transform:scale(.88)}}
+.ring{position:absolute;left:50%;top:50%;width:250px;height:96px;margin:-48px 0 0 -125px;border-radius:999px;border:4px solid var(--gold);opacity:0}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9,2.6)}}
+.star{position:absolute;left:0;top:0;width:64px;height:64px;opacity:0}
+.cursor{position:absolute;left:0;top:0;width:78px;height:78px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.url{position:absolute;left:0;right:0;top:1330px;text-align:center;font-weight:700;font-size:56px;color:var(--gold);letter-spacing:.02em;opacity:0}
+.cta{position:absolute;left:0;right:0;top:580px;text-align:center;font-weight:600;font-size:44px;color:var(--paper);opacity:0}
+</style></head><body><div class="stage" id="stage">
+<div class="cta" id="cta"></div>
+<div class="logo" id="logo"></div>
+<div class="card acct" id="acct">
+ <div class="av"><svg viewBox="0 0 100 100"><polyline points="18,18 50,84 82,18" fill="none" stroke="#f4d96c" stroke-width="12"/></svg></div>
+ <div class="nm"><div class="name" id="name"></div><div class="handle" id="handle"></div></div>
+ <div class="btn" id="btn"><span class="s1" id="s1"></span><span class="s2" id="s2"></span><div class="ring" id="ring"></div></div>
+</div>
+<div class="url" id="url"></div>
+<svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 15 L11.5 22 L14.5 20.7 L11.6 14 L18 14 Z" fill="#fff" stroke="#101a14" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+<script>
+const C=window.CFG;
+document.getElementById('logo').innerHTML=window.LOGO;
+document.getElementById('name').textContent=C.name??'Vaelolab';handle.textContent=C.handle??'@vaelolab';
+s1.textContent=C.follow??'Follow';s2.textContent=C.following??'Following';
+if(C.cta){cta.textContent=C.cta;cta.style.animation='fadeUp .45s ease-out .2s both'}
+if(C.url!==false){url.textContent=C.url??'vaelolab.com'}
+const T=C.click??1.75;
+const br=btn.getBoundingClientRect();const cx=br.left+br.width*.55,cy=br.top+br.height*.5;
+const acct=document.getElementById('acct');acct.style.animation='fadeUp .45s cubic-bezier(.2,.8,.3,1) .55s both';
+cursor.animate([{transform:'translate(900px,1700px)',opacity:0},{transform:'translate(900px,1700px)',opacity:1,offset:.15},{transform:`translate(${cx}px,${cy}px)`,opacity:1}],{duration:(T-1.0)*1000,delay:1000,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
+cursor.animate([{transform:`translate(${cx}px,${cy}px) scale(1)`},{transform:`translate(${cx}px,${cy}px) scale(.82)`},{transform:`translate(${cx}px,${cy}px) scale(1)`}],{duration:180,delay:T*1000,fill:'forwards'});
+btn.style.animation=`press .22s ease-out ${T}s, btnOff .2s ease-out ${T+.1}s both`;
+s1.style.animation=`out .15s linear ${T+.1}s both`;s2.style.animation=`in .2s linear ${T+.15}s both`;
+ring.style.animation=`ring .7s ease-out ${T+.08}s both`;
+const stage=document.getElementById('stage');
+const starSvg='<svg viewBox="0 0 24 24"><path d="M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z" fill="#f4d96c"/></svg>';
+[[-90,-260,.0,1],[40,-330,.08,.8],[150,-240,.15,1.1],[-20,-420,.22,.7],[110,-460,.3,.9],[-150,-380,.12,.6]].forEach(([dx,dy,d,s])=>{
+ const e=document.createElement('div');e.className='star';e.innerHTML=starSvg;stage.appendChild(e);
+ const x=br.left+br.width/2-22,y=br.top;
+ e.animate([{transform:`translate(${x}px,${y}px) scale(${s*.3})`,opacity:0},{transform:`translate(${x+dx*.3}px,${y+dy*.3}px) scale(${s})`,opacity:1,offset:.25},{transform:`translate(${x+dx}px,${y+dy}px) scale(${s*.8}) rotate(40deg)`,opacity:0}],{duration:1000,delay:(T+.1+d)*1000,easing:'ease-out',fill:'both'})});
+url.style.animation=`fadeUp .45s ease-out ${T+.35}s both`;
+</script></body></html>
