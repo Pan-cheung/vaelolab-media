@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.disc{position:absolute;width:250px;height:250px;border-radius:50%;background:rgba(16,26,20,.94);border:3px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.disc svg{position:absolute;inset:12px;width:220px;height:220px;transform:rotate(-90deg)}
+.num{font-weight:800;font-size:62px;line-height:1;color:var(--paper)}
+.lab{font-weight:700;font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+</style></head><body><div class="stage"><div class="disc" id="d"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="rgba(244,217,108,.18)" stroke-width="16"/><circle id="arc" cx="110" cy="110" r="96" fill="none" stroke="#f4d96c" stroke-width="16" stroke-linecap="round" stroke-dasharray="603.2" stroke-dashoffset="603.2" style="filter:drop-shadow(0 0 8px rgba(244,217,108,.7))"/></svg><div class="num" id="n">0%</div><div class="lab" id="l"></div></div></div>
+<script>
+const C=window.CFG,d=document.getElementById('d'),arc=document.getElementById('arc'),n=document.getElementById('n');
+d.style.left=(C.x??780)+'px';d.style.top=(C.y??300)+'px';document.getElementById('l').textContent=C.label??'Done';
+d.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:350,fill:'both'});
+// steps: [[time, percent], ...] ; animate arc and number between steps
+const st=C.steps,kf=[{strokeDashoffset:603.2,offset:0}],T=C.duration;
+st.forEach(([t,p])=>kf.push({strokeDashoffset:603.2*(1-p/100),offset:Math.min(1,t/T)}));kf.push({strokeDashoffset:603.2*(1-st[st.length-1][1]/100),offset:1});
+arc.animate(kf,{duration:T*1000,fill:'both',easing:'linear'});
+// number: discrete keyframes via a hidden animation read each frame is not possible, so build text swaps per step
+const host=document.createElement('div');document.body.appendChild(host);
+let prev=0;st.forEach(([t,p],i)=>{const steps=12;for(let k=1;k<=steps;k++){const v=Math.round(prev+(p-prev)*k/steps);const tt=t-0.4+0.4*k/steps;const sp=document.createElement('span');sp.textContent=v+'%';sp.style.cssText='position:absolute;opacity:0';sp.dataset.v=v;host.appendChild(sp);sp.animate([{opacity:1},{opacity:1}],{duration:1,delay:Math.max(0,tt)*1000,fill:'forwards'})}prev=p});
+window.__tick=()=>{let best='0%';host.querySelectorAll('span').forEach(s=>{if(getComputedStyle(s).opacity==='1')best=s.dataset.v+'%'});n.textContent=best};
+if(st.length){d.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300,delay:st[st.length-1][0]*1000})}
+</script></body></html>

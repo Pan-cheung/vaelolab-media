@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.c{position:absolute;border-radius:50%;border:10px solid var(--gold);opacity:0;transform:translate(-50%,-50%) scale(.1)}
+.c2{border-width:6px;border-color:var(--paper)}
+.fl{position:absolute;inset:0;background:#fff;opacity:0}
+@keyframes wave{0%{opacity:.95;transform:translate(-50%,-50%) scale(.1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@keyframes flash{0%{opacity:.55}100%{opacity:0}}
+.sp{position:absolute;width:56px;height:56px;opacity:0}
+</style></head><body><div class="stage" id="s"></div>
+<script>
+const C=window.CFG,s=document.getElementById('s');const x=C.x??540,y=C.y??1000,R=C.r??1500;
+const f=document.createElement('div');f.className='fl';f.style.animation='flash .25s ease-out both';s.appendChild(f);
+[[0,'c'],[.14,'c c2']].forEach(([d,cl])=>{const e=document.createElement('div');e.className=cl;Object.assign(e.style,{left:x+'px',top:y+'px',width:R+'px',height:R+'px',animation:`wave .7s cubic-bezier(.2,.7,.3,1) ${d}s both`});s.appendChild(e)});
+const star='<svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#f4d96c"/></svg>';
+for(let i=0;i<14;i++){const a=i/14*6.283+.3,dist=220+((i*53)%160);const e=document.createElement('div');e.className='sp';e.innerHTML=star;s.appendChild(e);
+ e.animate([{transform:`translate(${x-28}px,${y-28}px) scale(.3)`,opacity:1},{transform:`translate(${x-28+Math.cos(a)*dist}px,${y-28+Math.sin(a)*dist}px) scale(${.6+(i%3)*.25}) rotate(60deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})}
+</script></body></html>

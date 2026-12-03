@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.wrap{position:absolute;left:70px;right:70px;top:0}
+.n{position:absolute;left:0;right:0;display:flex;gap:22px;align-items:center;padding:26px 28px;border-radius:34px;background:rgba(242,243,239,.96);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ic{flex:0 0 76px;height:76px;border-radius:20px;background:var(--green);display:flex;align-items:center;justify-content:center}
+.ic svg{width:44px;height:44px}
+.app{font-size:26px;color:#5d6b62;font-weight:600;display:flex;justify-content:space-between}
+.msg{font-size:36px;font-weight:700;line-height:1.2;margin-top:4px}
+.demo{position:absolute;right:76px;font-weight:700;font-size:24px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+</style></head><body><div class="stage"><div class="wrap" id="w"></div><div class="demo" id="dm">Demo</div></div>
+<script>
+const C=window.CFG,w=document.getElementById('w');const top0=C.top??160,H=150,gap=.5;
+w.style.top=top0+'px';document.getElementById('dm').style.top=(top0-44)+'px';
+const V='<svg viewBox="0 0 100 100"><polyline points="18,18 50,84 82,18" fill="none" stroke="#f4d96c" stroke-width="12"/></svg>';
+const N=C.items.length;
+C.items.forEach((m,i)=>{const e=document.createElement('div');e.className='n';e.innerHTML=`<div class="ic">${V}</div><div style="flex:1"><div class="app"><span></span><span>now</span></div><div class="msg"></div></div>`;
+ e.querySelector('.app span').textContent=C.app??'Your website';e.querySelector('.msg').textContent=m;w.appendChild(e);
+ const t=(C.start??0)+i*gap;const kf=[{transform:'translateY(-160px)',opacity:0,offset:0}];
+ // position k slots down after later notifications arrive
+ for(let k=0;k<N-i;k++){const at=t+0.35+k*gap;const y=k*(H+18)*.62, sc=1-k*.06, op=1-k*.22;kf.push({transform:`translateY(${y}px) scale(${sc})`,opacity:Math.max(.15,op),offset:at});}
+ const T=C.duration;const conv=kf.map(f=>({...f,offset:Math.min(1,f.offset/T)}));conv[0].offset=Math.min(1,t/T);conv.unshift({transform:'translateY(-160px)',opacity:0,offset:0});
+ e.style.zIndex=100+i;conv.push({...conv[conv.length-1],offset:1});conv.forEach(f=>f.easing='cubic-bezier(.2,.8,.3,1)');e.animate(conv,{duration:T*1000,fill:'both'})});
+</script></body></html>

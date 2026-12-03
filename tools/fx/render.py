@@ -43,10 +43,10 @@ def run(alpha):
         if errs: raise SystemExit("page errors: " + "; ".join(errs))
         for i in range(frames):
             t = i / a.fps
-            pg.evaluate("t=>{document.getAnimations().forEach(x=>{x.pause();x.currentTime=t*1000})}", t)
+            pg.evaluate("t=>{document.getAnimations().forEach(x=>{x.pause();x.currentTime=t*1000});window.__tick&&window.__tick()}", t)
             pg.screenshot(path=str(fdir / f"f{i:05d}.png"), omit_background=alpha)
         for s in [x for x in a.stills.split(",") if x]:
-            pg.evaluate("t=>{document.getAnimations().forEach(x=>{x.pause();x.currentTime=t*1000})}", float(s))
+            pg.evaluate("t=>{document.getAnimations().forEach(x=>{x.pause();x.currentTime=t*1000});window.__tick&&window.__tick()}", float(s))
             pg.screenshot(path=str(OUT / f"{a.name}_still_{s}s.png"), omit_background=alpha)
         b.close()
     src = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", str(fdir / "f%05d.png")]
