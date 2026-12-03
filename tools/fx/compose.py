@@ -10,6 +10,7 @@ FONTS = os.environ.get("FONTS", "/home/claude/vaelolab/_build/fonts")
 os.makedirs(f"{FX}/reels", exist_ok=True)
 END = f"{FX}/out/endcard-reels.mp4"
 VO_DELAY = 0.10
+CAP = int(os.environ.get("CAPSIZE", "60"))
 
 def dur(f):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).decode())
@@ -40,7 +41,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Jost,60,&H00EFF3F2,&H00EFF3F2,&H00141A10,&H00141A10,1,0,0,0,100,100,0,0,3,16,0,2,90,90,{mv},1
+Style: Cap,Jost,{CAP},&H00EFF3F2,&H00EFF3F2,&H00141A10,&H00141A10,1,0,0,0,100,100,0,0,3,16,0,2,90,90,{mv},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
