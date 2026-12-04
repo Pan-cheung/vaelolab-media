@@ -10,7 +10,9 @@ CFG = {'magnetic-button': dict(zoom=0.86, top=640, dur=10.0, T=600, B=1520), 'or
        'timing-ring-button': dict(zoom=0.86, top=600, dur=43.4, T=220, B=1520),
        'depth-tilt-card': dict(zoom=0.86, top=600, dur=9.6, T=300, B=1520), 'anamorphic-offer-card': dict(zoom=0.86, top=560, dur=10.0, T=300, B=1560),
        'puzzle-unlock-button': dict(zoom=0.86, top=560, dur=10.0, T=300, B=1560), 'cloth-unveil-card': dict(zoom=0.80, top=560, dur=10.0, T=300, B=1560),
-       'pixel-crate-reveal': dict(zoom=0.86, top=560, dur=9.6, T=300, B=1560)}[slug]
+       'pixel-crate-reveal': dict(zoom=0.86, top=560, dur=9.6, T=300, B=1560),
+       **{k: dict(zoom=0.86, top=560, dur=10.0, T=300, B=1560) for k in ('stubborn-slider', 'kintsugi-slider', 'slingshot-slider', 'proactive-toggle-switch',
+          'eject-clear-input', 'decoding-text-input', 'vine-wrap-card', 'cat-ear-card', 'gulp-order-bag', 'firefly-background')}}[slug]
 # Pages whose random layout must be fixed so the take is repeatable.
 FIXRAND = {'anamorphic-offer-card', 'puzzle-unlock-button'}
 ISOLATE = """
@@ -135,7 +137,78 @@ def run_crate(page, at, now):
     go(page, '.pc-block', steps=22)
     for t in (0.9, 2.5, 4.0, 5.4): at(t); tap(page)
     at(CFG['dur'])
-RUN = {'magnetic-button': run_magnetic, 'orbit-radio-buttons': run_orbit, 'awkward-slider': run_awkward,
+def box(page, sel, nth=0):
+    for _ in range(40):
+        b = page.locator(sel).nth(nth).bounding_box()
+        if b: return b
+        time.sleep(0.05)
+def run_stubborn(page, at, now):
+    w = box(page, '.ss-track'); y = w['y'] + w['height'] / 2
+    x0, _ = center(page, '.ss-thumb'); pos[:] = [x0 + 40, y + 160]; page.mouse.move(*pos)
+    glide(page, x0, y, 16); page.mouse.down()
+    glide(page, w['x'] + w['width'] * 0.62, y, 40); at(2.4)
+    glide(page, w['x'] + w['width'] * 1.02, y, 30); at(4.0); page.mouse.up(); at(5.6)
+    x0, _ = center(page, '.ss-thumb'); glide(page, x0, y, 14); page.mouse.down()
+    glide(page, w['x'] + w['width'] * 1.05, y, 22); at(7.4); page.mouse.up()
+    at(CFG['dur'])
+def run_kintsugi(page, at, now):
+    r = box(page, '.ks-range'); y = r['y'] + r['height'] / 2; th = 30
+    X = lambda v: r['x'] + th / 2 + (r['width'] - th) * (v - 25) / 275
+    pos[:] = [X(80) + 60, y + 150]; page.mouse.move(*pos); glide(page, X(80), y, 14); page.mouse.down()
+    glide(page, X(290), y, 5); at(1.0); glide(page, X(40), y, 5); at(1.6); glide(page, X(270), y, 5); page.mouse.up(); at(4.8)
+    page.mouse.down(); glide(page, X(150), y, 80); page.mouse.up()
+    at(CFG['dur'])
+def run_slingshot(page, at, now):
+    x, y = center(page, '.sl-stone'); pos[:] = [x + 80, y + 200]; page.mouse.move(*pos); glide(page, x, y, 16)
+    page.mouse.down(); glide(page, x - 170, y + 30, 50); at(2.2); page.mouse.up(); at(4.6)
+    x, y = center(page, '.sl-stone'); glide(page, x, y, 18); page.mouse.down(); glide(page, x - 120, y + 20, 40); at(6.8); page.mouse.up()
+    at(CFG['dur'])
+def run_proactive(page, at, now):
+    x, y = center(page, '.pt-sw', 1); pos[:] = [x - 300, y + 120]; page.mouse.move(*pos)
+    glide(page, x, y, 30); at(2.0); tap(page); at(3.4)
+    x, y = center(page, '.pt-sw', 2); glide(page, x, y, 26); at(5.4); tap(page); at(6.8)
+    x, y = center(page, '.pt-sw', 0); glide(page, x, y, 26); at(8.4); tap(page)
+    at(CFG['dur'])
+def run_eject(page, at, now):
+    go(page, '.ej-clear', steps=26); at(1.2); tap(page); at(3.0)
+    page.locator('.ej-input').focus()
+    for ch in 'dumpling':
+        page.keyboard.type(ch); time.sleep(0.16)
+    at(CFG['dur'])
+def run_decoding(page, at, now):
+    go(page, '#dc-in', steps=20); tap(page); at(0.9)
+    for ch in 'Sunday brunch':
+        page.keyboard.type(ch); time.sleep(0.2)
+    at(5.6)
+    for _ in range(6): page.keyboard.press('Backspace'); time.sleep(0.1)
+    for ch in 'supper': page.keyboard.type(ch); time.sleep(0.2)
+    at(CFG['dur'])
+def run_vine(page, at, now):
+    b = box(page, '.vw-card'); pos[:] = [b['x'] + b['width'] + 60, b['y'] + b['height'] + 160]; page.mouse.move(*pos)
+    glide(page, b['x'] + b['width'] * 0.7, b['y'] + b['height'] * 0.4, 30); at(2.0)
+    glide(page, b['x'] + b['width'] * 0.3, b['y'] + b['height'] * 0.5, 40); at(4.6)
+    go(page, '.vw-btn', steps=26); at(6.4); tap(page)
+    at(CFG['dur'])
+def run_catear(page, at, now):
+    b = box(page, '.ce-card'); pos[:] = [b['x'] + b['width'] / 2, b['y'] + b['height'] + 500]; page.mouse.move(*pos)
+    glide(page, b['x'] + b['width'] * 0.5, b['y'] + b['height'] + 220, 30); at(1.6)
+    glide(page, b['x'] + b['width'] * 0.25, b['y'] + b['height'] * 0.4, 36); at(3.6)
+    glide(page, b['x'] + b['width'] * 0.8, b['y'] + b['height'] * 0.3, 36); at(5.4)
+    go(page, '.ce-card button', steps=24); at(7.0); tap(page)
+    at(CFG['dur'])
+def run_gulp(page, at, now):
+    for i, t in enumerate((0.8, 3.2, 5.6)):
+        go(page, '.gp-add', i, 22); at(t); tap(page)
+    at(CFG['dur'])
+def run_firefly(page, at, now):
+    b = box(page, '.ff'); pos[:] = [b['x'] + 40, b['y'] + b['height'] * 0.8]; page.mouse.move(*pos)
+    for t, (fx, fy) in zip((2.5, 5.0, 7.5), ((0.8, 0.3), (0.3, 0.6), (0.6, 0.85))):
+        glide(page, b['x'] + b['width'] * fx, b['y'] + b['height'] * fy, 80); at(t)
+    at(CFG['dur'])
+RUN = {'stubborn-slider': run_stubborn, 'kintsugi-slider': run_kintsugi, 'slingshot-slider': run_slingshot, 'proactive-toggle-switch': run_proactive,
+       'eject-clear-input': run_eject, 'decoding-text-input': run_decoding, 'vine-wrap-card': run_vine, 'cat-ear-card': run_catear,
+       'gulp-order-bag': run_gulp, 'firefly-background': run_firefly}
+RUN |= {'magnetic-button': run_magnetic, 'orbit-radio-buttons': run_orbit, 'awkward-slider': run_awkward,
        'depth-tilt-card': run_depth, 'anamorphic-offer-card': run_anamorphic, 'puzzle-unlock-button': run_puzzle,
        'cloth-unveil-card': run_cloth, 'pixel-crate-reveal': run_crate}
 tmp = f"/tmp/fxrec4/{slug}"; shutil.rmtree(tmp, ignore_errors=True)
