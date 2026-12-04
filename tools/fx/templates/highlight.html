@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="hybrid.css">
+<style>
+/* Paper look headline: tilted white card, ink Jost bold, gold highlighter drawn left to right under *marked* words. */
+.pcard{left:70px;right:70px;padding:54px 60px 60px;color:var(--hink);opacity:0}
+.kick{font-weight:700;font-size:38px;letter-spacing:.1em;text-transform:uppercase;color:var(--hgreen);margin-bottom:18px}
+.hd{font-weight:800;line-height:1.08;letter-spacing:-.01em}
+</style></head><body class="paper"><div class="stage"><div class="pcard" id="c"><div class="kick" id="k"></div><div class="hd" id="h"></div></div></div>
+<script>
+const C=window.CFG,c=document.getElementById('c'),h=document.getElementById('h');
+c.style.top=(C.top??150)+'px';h.style.fontSize=(C.size??92)+'px';
+if(C.kicker)document.getElementById('k').textContent=C.kicker;else document.getElementById('k').remove();
+h.innerHTML=(C.text??'5 *deals* customers stop for').replace(/\*(.+?)\*/g,'<span class="hl"><i class="mk"></i>$1</span>');
+const tilt=C.tilt??-2.2;
+c.animate([{opacity:0,transform:`translateY(60px) rotate(${tilt-3}deg)`},{opacity:1,transform:`rotate(${tilt}deg)`}],{duration:380,fill:'both',easing:'cubic-bezier(.2,.8,.3,1)'});
+[...h.querySelectorAll('.mk')].forEach((e,i)=>e.animate([{transform:'scaleX(0) skewX(-6deg)'},{transform:'scaleX(1) skewX(-6deg)'}],{duration:420,delay:450+i*260,fill:'both',easing:'cubic-bezier(.65,0,.35,1)'}));
+window.__tick=()=>{};
+</script></body></html>

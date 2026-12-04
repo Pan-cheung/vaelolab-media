@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="hybrid.css">
+<style>
+/* Progress badge, top right pill: "#3/5". */
+.pill{position:absolute;right:60px;top:var(--y,150px);background:var(--hink);color:var(--hpaper);font-weight:800;font-size:54px;padding:14px 34px;border-radius:60px;box-shadow:0 10px 26px rgba(16,26,20,.25);opacity:0}
+.pill b{color:var(--hgold)}
+</style></head><body class="paper"><div class="stage"><div class="pill" id="p"></div></div>
+<script>const C=window.CFG,p=document.getElementById('p');p.style.setProperty('--y',(C.top??150)+'px');
+p.innerHTML='<b>#'+(C.n??3)+'</b>/'+(C.of??5);
+p.animate([{opacity:0,transform:'scale(.4) rotate(-12deg)'},{opacity:1,transform:'scale(1.12) rotate(3deg)',offset:.7},{opacity:1,transform:'none'}],{duration:360,delay:(C.delay??0.1)*1000,fill:'both'});</script></body></html>

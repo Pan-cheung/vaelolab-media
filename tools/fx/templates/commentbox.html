@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="hybrid.css">
+<style>
+/* Instagram style comment box: types the keyword, a Post button appears, then a big line. Last 6 s of a hybrid Reel. */
+.box{position:absolute;left:70px;right:70px;top:var(--y,980px);background:#fff;border-radius:60px;height:132px;display:flex;align-items:center;padding:0 30px;box-shadow:0 18px 44px rgba(16,26,20,.18);opacity:0}
+.av{width:84px;height:84px;border-radius:50%;background:var(--hgreen);color:var(--hgold);font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;flex:none}
+.tx{flex:1;margin-left:28px;font-size:54px;font-weight:600;color:var(--hink);white-space:nowrap}
+.ph{color:#9aa29c;font-weight:500}
+.cur{display:inline-block;width:4px;height:56px;background:var(--hink);vertical-align:middle;margin-left:4px}
+.post{font-weight:800;font-size:48px;color:#1f6fe5;opacity:0}
+.big{position:absolute;left:70px;right:70px;top:calc(var(--y,980px) + 210px);text-align:center;color:var(--hink);font-weight:800;font-size:96px;line-height:1.06;opacity:0}
+</style></head><body class="paper"><div class="stage">
+<div class="box" id="b"><div class="av">V</div><div class="tx" id="t"><span class="ph" id="ph">Add a comment…</span><span class="cur" id="c"></span></div><div class="post" id="p">Post</div></div>
+<div class="big" id="g"></div></div>
+<script>
+const C=window.CFG,b=document.getElementById('b'),t=document.getElementById('t'),ph=document.getElementById('ph'),p=document.getElementById('p'),g=document.getElementById('g'),cur=document.getElementById('c');
+document.body.style.setProperty('--y',(C.top??980)+'px');
+const word=C.word??'LAB',t0=C.typeAt??0.6,step=C.step??0.22;
+g.innerHTML=(C.big??'Comment *LAB* for all five').replace(/\*(.+?)\*/g,'<span class="hl"><i class="mk"></i>$1</span>');
+b.animate([{opacity:0,transform:'translateY(50px) scale(.96)'},{opacity:1,transform:'none'}],{duration:350,fill:'both',easing:'cubic-bezier(.2,.8,.3,1)'});
+cur.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0,offset:.51},{opacity:0}],{duration:900,iterations:20});
+const typedAt=t0+word.length*step;
+p.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1.12)',offset:.7},{opacity:1,transform:'none'}],{duration:300,delay:(typedAt+0.1)*1000,fill:'both'});
+g.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:400,delay:(typedAt+0.5)*1000,fill:'both'});
+g.querySelectorAll('.mk').forEach(e=>e.animate([{transform:'scaleX(0) skewX(-6deg)'},{transform:'scaleX(1) skewX(-6deg)'}],{duration:420,delay:(typedAt+0.9)*1000,fill:'both'}));
+// Typing is driven by the render clock (render.py calls __tick after seeking the animations).
+const clock=b.getAnimations()[0];
+window.__tick=()=>{const s=(clock.currentTime||0)/1000,n=Math.max(0,Math.min(word.length,Math.floor((s-t0)/step)+1));
+  if(s<t0){ph.style.display='';t.firstChild.nodeType===3&&t.firstChild.remove()}else{ph.style.display='none';
+  if(t.firstChild.nodeType===3)t.firstChild.textContent=word.slice(0,n);else t.insertBefore(document.createTextNode(word.slice(0,n)),t.firstChild)}};
+window.__tick();
+</script></body></html>

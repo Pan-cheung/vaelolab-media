@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="hybrid.css">
+<style>
+/* Laptop mockup: lid with a screen hole and a base. CFG: x, y (screen centre), w (screen width), screen (optional sample image). */
+.lid{position:absolute;background:#0f1512;border-radius:30px 30px 10px 10px;box-shadow:0 30px 70px rgba(16,26,20,.28)}
+.scr{position:absolute;overflow:hidden;border-radius:8px}
+.scr img{width:100%;height:100%;object-fit:cover;display:block}
+.base{position:absolute;height:34px;background:linear-gradient(#cfd3cc,#a9aea6);border-radius:0 0 40px 40px;box-shadow:0 18px 30px rgba(16,26,20,.25)}
+.notch{position:absolute;left:50%;top:0;width:160px;height:12px;margin-left:-80px;background:#8d928a;border-radius:0 0 12px 12px}
+</style></head><body class="paper"><div class="stage"><div class="lid" id="l"><div class="scr" id="s"></div></div><div class="base" id="b"><div class="notch"></div></div></div>
+<script>
+const C=window.CFG,l=document.getElementById('l'),s=document.getElementById('s'),b=document.getElementById('b');
+const w=C.w??900,h=w*0.625,bz=24,x=C.x??540,y=C.y??960;
+l.style.left=(x-w/2-bz)+'px';l.style.top=(y-h/2-bz)+'px';l.style.width=(w+2*bz)+'px';l.style.height=(h+2*bz+10)+'px';
+s.style.left=bz+'px';s.style.top=bz+'px';s.style.width=w+'px';s.style.height=h+'px';
+if(C.screen){const i=new Image();i.src=C.screen;s.appendChild(i)}
+else{l.style.background='transparent';l.style.boxShadow='none';l.style.border=bz+'px solid #0f1512';l.style.borderBottomWidth=(bz+10)+'px';s.style.left='0';s.style.top='0'}
+b.style.left=(x-w/2-bz-70)+'px';b.style.width=(w+2*bz+140)+'px';b.style.top=(y+h/2+bz+10)+'px';
+</script></body></html>
