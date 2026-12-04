@@ -8,7 +8,8 @@
   "cover_ms": 2000,
   "qa": "a first frame hook over moving footage; b captions at 25/50/75%; c motion 0 to 3s; d cover 2000 ms; e no flashes (YAVG 118 to 119), audio from 0.05s, 21.5s; 2026-11-25 recheck: g PASS (contact sheet every 2s, card and labels fully inside frame, card fills most of the width), h PASS (no empty list or chart); f had no logo end card, rebuilt as v2 with the 2.6s animated logo end card appended (24.1s, silent tail)",
   "caption": "Gift card slider that cracks in gold: a free Website Lab effect\n\nRush the handle and fine cracks open. A moment later they fill with gold and fade.\nDrag it gently and nothing breaks. The amount updates either way.\nThe code is free on vaelolab.com/lab.\nSend this to someone who runs a business.\nFollow @vaelolab for free tools that save you time.\n#websitedesign #giftcards #smallbusinesswebsite #webdesigntips",
-  "rebuilt": "2026-11-25"
+  "rebuilt": "2026-11-25",
+  "retired": "2026-12-04: not a countdown and under 45s; never post (Pan Dec 3 REEL LENGTH and FORMAT decisions)"
  },
  {
   "file": "social/backup/reel-stubborn-slider.mp4",
@@ -19,7 +20,8 @@
   "cover_ms": 5000,
   "voice": "ElevenLabs Lexi eleven_v4",
   "qa": "a hook over moving demo at frame 0; b captions at 25/50/75%; c motion 0 to 3s (drag to 8 and strain); d longest still gap 3.4s; e cover 5000 ms; f no flashes (luma 116 to 242), audio from 0.07s, 22.8s, logo end card; 2026-11-25 recheck: g PASS (contact sheet every 2s, card, slider, labels and captions fully inside frame and readable at phone size, captions never over the control), h PASS (no empty list or chart)",
-  "caption": "Party of 12? The slider pushes back\n\nYour booking slider stops at 8. Drag past it and the handle stretches like elastic, springs back, and a note asks big groups to call for the long table. Keyboard arrows work too.\n\nThe code is free in the Website Lab at vaelolab.com/lab\n\nSend this to the restaurant owner who dreads surprise group bookings.\n\n#restaurantwebsite #smallbusinesswebsite #webdesign #onlinebooking #websitedesign"
+  "caption": "Party of 12? The slider pushes back\n\nYour booking slider stops at 8. Drag past it and the handle stretches like elastic, springs back, and a note asks big groups to call for the long table. Keyboard arrows work too.\n\nThe code is free in the Website Lab at vaelolab.com/lab\n\nSend this to the restaurant owner who dreads surprise group bookings.\n\n#restaurantwebsite #smallbusinesswebsite #webdesign #onlinebooking #websitedesign",
+  "retired": "2026-12-04: not a countdown and under 45s; never post (Pan Dec 3 REEL LENGTH and FORMAT decisions)"
  },
  {
   "file": "social/backup/reel-eject-clear-input.mp4",
@@ -30,6 +32,33 @@
   "cover_ms": 1250,
   "voice": "ElevenLabs Lexi eleven_v4",
   "qa": "a hook over moving demo at frame 0; b captions at 25/50/75%; c motion 0 to 3s (pointer to cross, letters fly at 1.1s); d longest still gap 2.7s; e cover 1250 ms; f no flashes (luma 95 to 242), audio from 0.07s, 24.6s, logo end card; 2026-11-25 recheck: g PASS (contact sheet every 2s, card, slider, labels and captions fully inside frame and readable at phone size, captions never over the control), h PASS (no empty list or chart)",
-  "caption": "Your search box throws words out\n\nTap the gold cross and the old search jumps out of the box letter by letter. The field empties, the cursor waits, and the lunch menu filters as you type. Escape clears it too.\n\nThe code is free in the Website Lab at vaelolab.com/lab\n\nSend this to the café owner with a long lunch menu.\n\n#cafewebsite #restaurantwebsite #webdesign #smallbusinesswebsite #websitedesign"
+  "caption": "Your search box throws words out\n\nTap the gold cross and the old search jumps out of the box letter by letter. The field empties, the cursor waits, and the lunch menu filters as you type. Escape clears it too.\n\nThe code is free in the Website Lab at vaelolab.com/lab\n\nSend this to the café owner with a long lunch menu.\n\n#cafewebsite #restaurantwebsite #webdesign #smallbusinesswebsite #websitedesign",
+  "retired": "2026-12-04: not a countdown and under 45s; never post (Pan Dec 3 REEL LENGTH and FORMAT decisions)"
+ },
+ {
+  "file": "social/backup/reel-top5-forms.mp4",
+  "topic": "Countdown: 5 form fields customers actually finish (decoding-text-input, eject-clear-input, proactive-toggle-switch, kintsugi-slider, stubborn-slider)",
+  "created": "2026-12-04",
+  "used": null,
+  "length_s": 57.96,
+  "cover_ms": 1000,
+  "voice": "ElevenLabs Lexi eleven_v4, one take (832 credits)",
+  "cta": "Comment LAB",
+  "qa": "a title over moving footage at frame 0; b captions from word timings; c four live components in 0 to 3s; d cut or action every 0.8 to 4s; e cover 1000 ms; f 57.96s, voice from 0s, silence only inside end card (from 56.0s), no black frames, logo end card; g contact sheet every 2s, cards clear of titles and captions; h no empty list, demo data said made up",
+  "caption": "5 form fields your customers will actually finish\n\n5. A text box that decodes every letter like a spy movie\n4. A search box that ejects the old search\n3. Switches that show their answer before you click\n2. A gift card slider that cracks and mends in gold\n1. A party size slider that pushes back past 8\n\nComment LAB and I'll send you the free code for all five.\n\nThe shops, prices and bookings in the demos are made up.\n\nOr grab them free at vaelolab.com/lab\n\nSend this to the restaurant owner whose booking form nobody finishes.\n\n#restaurantwebsite #smallbusinesswebsite #webdesign #websitedesign #bookingform",
+  "dm": "Hi! Here's the free code for all five from the Reel: vaelolab.com/lab/decoding-text-input , vaelolab.com/lab/eject-clear-input , vaelolab.com/lab/proactive-toggle-switch , vaelolab.com/lab/kintsugi-slider , vaelolab.com/lab/stubborn-slider . The whole Website Lab is at vaelolab.com/lab. Have fun with them!"
+ },
+ {
+  "file": "social/backup/reel-top5-alive.mp4",
+  "topic": "Countdown: 5 tiny touches that make a small shop website feel alive (firefly-background, vine-wrap-card, cat-ear-card, gulp-order-bag, slingshot-slider)",
+  "created": "2026-12-04",
+  "used": null,
+  "length_s": 49.3,
+  "cover_ms": 1000,
+  "voice": "Edge TTS en-US-AvaMultilingualNeural +12% +3Hz (tts.yml, word timings)",
+  "cta": "Comment LAB",
+  "qa": "a title over moving footage at frame 0; b captions from word timings; c four live components in 0 to 3s; d cut or action every 0.7 to 4s; e cover 1000 ms; f 49.3s, voice from 0s, silence only inside end card (from 47.6s), no black frames, logo end card; g contact sheet every 2s, cards clear of titles and captions; h no empty list, demo data said made up",
+  "caption": "5 tiny touches that make a small shop website feel alive\n\n5. A patio banner with fireflies behind the words\n4. A workshop card that grows a winter vine\n3. A grooming card with cat ears that perk up\n2. An order bag that gulps every pastry\n1. A guest count you launch with a slingshot\n\nComment LAB and I'll send you the free code for all five.\n\nThe shops, prices and bookings in the demos are made up.\n\nOr grab them free at vaelolab.com/lab\n\nSend this to the web designer who needs one fresh idea.\n\n#webdesigner #webdesign #smallbusinesswebsite #websitedesign #uidesign",
+  "dm": "Hi! Here's the free code for all five from the Reel: vaelolab.com/lab/firefly-background , vaelolab.com/lab/vine-wrap-card , vaelolab.com/lab/cat-ear-card , vaelolab.com/lab/gulp-order-bag , vaelolab.com/lab/slingshot-slider . The whole Website Lab is at vaelolab.com/lab. Have fun with them!"
  }
 ]

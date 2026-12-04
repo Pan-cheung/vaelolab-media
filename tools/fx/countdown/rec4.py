@@ -1,6 +1,6 @@
 # Long Lab demo recorder (45 to 60 s Reels) with scripted camera moves.
 # Usage: python3 rec2.py <slug> <out.mp4> <events.json>
-import sys, time, json, shutil, subprocess
+import sys, os, time, json, shutil, subprocess
 from playwright.sync_api import sync_playwright
 slug, out = sys.argv[1], sys.argv[2]
 W, H = 1080, 1920
@@ -197,8 +197,9 @@ def run_catear(page, at, now):
     go(page, '.ce-card button', steps=24); at(7.0); tap(page)
     at(CFG['dur'])
 def run_gulp(page, at, now):
-    for i, t in enumerate((0.8, 3.2, 5.6)):
-        go(page, '.gp-add', i, 22); at(t); tap(page)
+    taps = [float(x) for x in os.environ.get('TAPS', '0.8,3.2,5.6').split(',')]   # tap times, to match the voice
+    for i, t in enumerate(taps):
+        go(page, '.gp-add', i % 3, 12 if i else 22); at(t); tap(page)
     at(CFG['dur'])
 def run_firefly(page, at, now):
     b = box(page, '.ff'); pos[:] = [b['x'] + 40, b['y'] + b['height'] * 0.8]; page.mouse.move(*pos)
@@ -220,7 +221,9 @@ with sync_playwright() as p:
     page.goto(f"{BASE}/lab/{slug}.html", wait_until='networkidle')
     page.evaluate(ISOLATE, CFG); page.mouse.move(*pos)
     time.sleep(1.0); ts = time.time()
-    now = lambda: time.time() - ts
+    LEAD = float(os.environ.get('LEAD', 0))   # idle seconds before the first action, to line the action up with the voice
+    if LEAD: time.sleep(LEAD)
+    now = lambda: time.time() - ts - LEAD
     def at(t):
         d = t - now()
         if d > 0: time.sleep(d)
