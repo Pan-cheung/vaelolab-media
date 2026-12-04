@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>#h{position:absolute;top:0;bottom:0;width:0}#h .ln{position:absolute;left:-4px;top:0;bottom:0;width:8px;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.5)}
+#h .kn{position:absolute;left:-60px;top:900px;width:120px;height:120px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:44px;color:var(--ink)}
+.tag{position:absolute;top:230px;font-weight:800;font-size:46px;letter-spacing:.12em;padding:14px 26px;border-radius:14px}
+.b{left:60px;background:#101a14;color:#f2f3ef}.a{right:60px;background:#f4d96c;color:#101a14}</style></head><body><div class="stage">
+<div class="tag b">BEFORE</div><div class="tag a">AFTER</div><div id="h"><div class="ln"></div><div class="kn">‹ ›</div></div></div>
+<script>const C=window.CFG;document.getElementById('h').animate(C.keys.map(([t,x])=>({left:x+'px',offset:t/C.duration,easing:'ease-in-out'})),{duration:C.duration*1000,fill:'both'});</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.pf{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:800;font-size:150px;line-height:1;letter-spacing:.02em;color:var(--gold);text-shadow:0 8px 30px rgba(0,0,0,.45),0 0 40px rgba(244,217,108,.5);opacity:0}
+.pf.bad{color:#ff7a59;text-shadow:0 8px 30px rgba(0,0,0,.45),0 0 40px rgba(255,122,89,.5)}
+.cb{position:absolute;right:70px;top:430px;text-align:right;opacity:0}
+.cb .l{font-weight:700;font-size:30px;letter-spacing:.18em;color:var(--paper)}
+.cb .n{font-weight:800;font-size:96px;line-height:1;color:var(--paper)}
+.cb .n span{color:var(--gold)}
+.br{position:absolute;left:70px;top:450px;font-weight:800;font-size:44px;color:#ff7a59;letter-spacing:.06em;opacity:0}
+@keyframes pfpop{0%{opacity:0;transform:scale(2.2) rotate(-6deg)}18%{opacity:1;transform:scale(.92) rotate(1deg)}30%{transform:scale(1.04)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-30px)}}
+@keyframes bump{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-18px)}40%{transform:translateX(16px)}60%{transform:translateX(-10px)}80%{transform:translateX(6px)}}
+</style></head><body><div class="stage" id="s"></div>
+<script>
+const C=window.CFG,s=document.getElementById('s');
+// hits: [[t, kind('p'|'e'), combo]]
+const cb=document.createElement('div');cb.className='cb';cb.innerHTML='<div class="l">COMBO</div><div class="n"></div>';s.appendChild(cb);
+cb.animate([{opacity:0},{opacity:1}],{duration:300,delay:(C.from??0)*1000,fill:'both'});
+const nums=[];
+C.hits.forEach(([t,k,c],i)=>{
+  const e=document.createElement('div');e.className='pf'+(k==='e'?' bad':'');e.textContent=k==='e'?'TOO EARLY!':(c%5===0?'PERFECT x'+c:'PERFECT!');s.appendChild(e);
+  e.style.animation=`pfpop .75s cubic-bezier(.2,.7,.3,1) ${t}s both`+(k==='e'?`, shk .4s linear ${t}s`:'');
+  const n=document.createElement('div');n.className='n';n.innerHTML=`x<span>${c}</span>`;n.style.cssText='position:absolute;right:0;opacity:0';cb.querySelector('.n').appendChild(n);
+  const next=i+1<C.hits.length?C.hits[i+1][0]:C.duration;
+  n.animate([{opacity:0,offset:0},{opacity:0,offset:Math.max(0,t-0.001)/C.duration},{opacity:1,offset:t/C.duration},{opacity:1,offset:Math.min(1,next/C.duration)},{opacity:0,offset:Math.min(1,(next+0.001)/C.duration)},{opacity:0,offset:1}],{duration:C.duration*1000,fill:'both'});
+  n.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:250,delay:t*1000,fill:'backwards'});
+  if(k==='e'){const b=document.createElement('div');b.className='br';b.textContent='COMBO BROKEN';s.appendChild(b);b.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:2200,delay:t*1000+150,fill:'both'})}
+});
+cb.querySelector('.n').style.cssText='position:relative;height:96px;width:300px';
+cb.animate([{opacity:1},{opacity:0}],{duration:300,delay:((C.to??C.duration)-0.3)*1000,fill:'forwards'});
+</script></body></html>
