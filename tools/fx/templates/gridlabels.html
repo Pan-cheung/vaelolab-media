@@ -8,5 +8,5 @@ const t=document.createElement('div');t.className='tt';t.innerHTML='Which one <s
 t.animate([{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'scale(1)'}],{duration:350,fill:'both',easing:'cubic-bezier(.2,.8,.3,1)'});
 ['5','4','3','2','1'].forEach((n,i)=>{const [x,y]=C.pos[i];const b=document.createElement('div');b.className='bd';b.textContent=n;b.style.left=(x-18)+'px';b.style.top=(y-18)+'px';s.appendChild(b);
  b.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.15)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:320,delay:(0.15+i*0.1)*1000,fill:'both'})});
-const p=document.createElement('div');p.className='pr';p.style.left='550px';p.style.top='1170px';p.innerHTML='<div class="a">Comment<br>the number</div><div class="b">vaelolab.com/lab</div>';s.appendChild(p);
+const p=document.createElement('div');p.className='pr';p.style.left='550px';p.style.top='1170px';p.innerHTML='<div class="a">'+(C.promptA??'Comment<br>the number')+'</div><div class="b">'+(C.promptB??'vaelolab.com/lab')+'</div>';s.appendChild(p);
 p.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:400,delay:900,fill:'both'});</script></body></html>
