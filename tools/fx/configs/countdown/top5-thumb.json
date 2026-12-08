@@ -1,0 +1,441 @@
+{
+"slug": "top5-thumb",
+"dir": "/home/claude/w/v7",
+"fonts": "/home/claude/w/vaelolab/_build/fonts",
+"vo": "/home/claude/w/vaelolab-media/social/2026-12/vo-top5-thumb.mp3",
+"words": [
+[
+0.08,
+1.68,
+"This isn't a scratch ticket."
+],
+[
+1.84,
+3.3,
+"It's a website!"
+],
+[
+3.4,
+4.9,
+"5 things your customers can do"
+],
+[
+4.96,
+6.2,
+"with one thumb."
+],
+[
+6.32,
+8.7,
+"And number one is ridiculous."
+],
+[
+9.12,
+9.95,
+"Number five."
+],
+[
+10.28,
+12.3,
+"A delete button you have to hold."
+],
+[
+12.72,
+14.8,
+"Let go early, and nothing happens."
+],
+[
+15.12,
+16.8,
+"Butterfingers, you're safe."
+],
+[
+17.2,
+17.95,
+"Number four."
+],
+[
+18.4,
+19.35,
+"One bakery deal"
+],
+[
+19.44,
+21.1,
+"splits into 4 buttons."
+],
+[
+21.48,
+22.9,
+"Keep your eye on the real one."
+],
+[
+23.28,
+23.7,
+"Got it!"
+],
+[
+24.0,
+24.9,
+"10% off."
+],
+[
+25.28,
+26.0,
+"Number three."
+],
+[
+26.4,
+27.3,
+"The scratch card."
+],
+[
+27.68,
+28.4,
+"No coin,"
+],
+[
+28.44,
+30.4,
+"and no silver dust on your jeans."
+],
+[
+30.72,
+31.4,
+"Number two."
+],
+[
+31.8,
+33.5,
+"A lunch coupon you tear off."
+],
+[
+33.84,
+35.15,
+"Pull the stub down,"
+],
+[
+35.2,
+36.9,
+"rip, and there's your code."
+],
+[
+37.28,
+38.4,
+"And number one."
+],
+[
+38.72,
+40.75,
+"A Send button that runs away!"
+],
+[
+41.12,
+42.8,
+"No email? It bolts."
+],
+[
+43.12,
+44.0,
+"Type a real one,"
+],
+[
+44.04,
+45.2,
+"and it comes right home."
+],
+[
+45.68,
+46.98,
+"Send this to the web designer"
+],
+[
+47.04,
+48.6,
+"who says forms are boring."
+],
+[
+49.04,
+49.9,
+"Which one wins?"
+],
+[
+50.24,
+51.45,
+"Comment LAB,"
+],
+[
+51.52,
+52.1,
+"and I'll send you"
+],
+[
+52.12,
+53.5,
+"the code for all five."
+]
+],
+"raw": {
+"hold-to-confirm-button": "/home/claude/w/v7/raw-hold-to-confirm-button.mp4",
+"decoy-shuffle-button": "/home/claude/w/v7/raw-decoy-shuffle-button.mp4",
+"scratch-card-reveal": "/home/claude/w/v7/raw-scratch-card-reveal.mp4",
+"tear-off-coupon": "/home/claude/w/v7/raw-tear-off-coupon.mp4",
+"naughty-submit-button": "/home/claude/w/v7/raw-naughty-submit-button.mp4"
+},
+"order": [
+"hold-to-confirm-button",
+"decoy-shuffle-button",
+"scratch-card-reveal",
+"tear-off-coupon",
+"naughty-submit-button"
+],
+"names": [
+"*Hold* to delete",
+"Find the *real* one",
+"The *scratch* card",
+"*Tear off* coupon",
+"Send *runs away*"
+],
+"starts": [
+9.0,
+17.1,
+25.2,
+30.6,
+37.2
+],
+"send_from": 45.5,
+"grid_from": 48.9,
+"end": 53.7,
+"montage": [
+[
+"scratch-card-reveal",
+0.35,
+0,
+2.4
+],
+[
+"tear-off-coupon",
+3.3,
+2.4,
+3.9
+],
+[
+"decoy-shuffle-button",
+2.0,
+3.9,
+5.1
+],
+[
+"hold-to-confirm-button",
+6.2,
+5.1,
+6.2
+],
+[
+"naughty-submit-button",
+1.4,
+6.2,
+9.0
+]
+],
+"cards": [
+[
+"This isn't a *scratch ticket.*",
+0,
+1.8
+],
+[
+"It's a *website.*",
+1.8,
+3.4
+],
+[
+"5 things customers do with *one thumb*",
+3.4,
+6.2
+],
+[
+"And *#1* is ridiculous",
+6.2,
+9.0
+]
+],
+"send_card": "Send this to your *web designer*",
+"src": {
+"hold-to-confirm-button": 0,
+"decoy-shuffle-button": 0,
+"scratch-card-reveal": 0,
+"tear-off-coupon": 0,
+"naughty-submit-button": 0
+},
+"act": {
+"hold-to-confirm-button": [
+[
+0.7,
+"click"
+],
+[
+1.25,
+"boing"
+],
+[
+2.8,
+"click"
+],
+[
+3.65,
+"boing"
+],
+[
+5.4,
+"click"
+],
+[
+6.4,
+"chime"
+],
+[
+7.1,
+"thud"
+]
+],
+"decoy-shuffle-button": [
+[
+2.0,
+"click"
+],
+[
+2.1,
+"whoosh"
+],
+[
+2.6,
+"whoosh"
+],
+[
+3.1,
+"whoosh"
+],
+[
+3.65,
+"whoosh"
+],
+[
+4.2,
+"whoosh"
+],
+[
+6.05,
+"click"
+],
+[
+6.1,
+"chime"
+]
+],
+"scratch-card-reveal": [
+[
+0.3,
+"scratch"
+],
+[
+0.8,
+"scratch"
+],
+[
+1.35,
+"scratch"
+],
+[
+1.9,
+"scratch"
+],
+[
+2.6,
+"chime"
+]
+],
+"tear-off-coupon": [
+[
+0.9,
+"scratch"
+],
+[
+2.1,
+"boing"
+],
+[
+3.2,
+"scratch"
+],
+[
+4.5,
+"rip"
+],
+[
+4.8,
+"chime"
+]
+],
+"naughty-submit-button": [
+[
+1.65,
+"boing"
+],
+[
+2.15,
+"boing"
+],
+[
+2.7,
+"boing"
+],
+[
+3.2,
+"boing"
+],
+[
+3.7,
+"boing"
+],
+[
+4.2,
+"boing"
+],
+[
+4.75,
+"boing"
+],
+[
+8.15,
+"click"
+],
+[
+8.2,
+"ding"
+],
+[
+10.5,
+"boing"
+],
+[
+11.0,
+"boing"
+],
+[
+11.5,
+"boing"
+]
+]
+},
+"payoff": 7.15,
+"pay_y": 1080,
+"tiles": {
+"hold-to-confirm-button": 7.0,
+"decoy-shuffle-button": 7.2,
+"scratch-card-reveal": 4.5,
+"tear-off-coupon": 6.2,
+"naughty-submit-button": 1.6
+},
+"type_at": 1.4
+}

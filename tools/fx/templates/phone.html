@@ -19,7 +19,8 @@ ph.style.webkitMaskImage=ph.style.maskImage='none';
 if(!C.screen){ph.style.background='transparent';ph.style.boxShadow='none';
   ph.style.border=b+'px solid #0f1512';ph.style.borderRadius='86px';s.style.left='0';s.style.top='0';
   ph.style.outline='4px solid #2b332e';ph.style.outlineOffset='-4px'}
-for(const [l,t,hh] of [[-6,260,110],[-6,400,170],[w+2*b-2,320,200]]){const e=document.createElement('div');e.className='btn';e.style.left=l+'px';e.style.top=t+'px';e.style.height=hh+'px';ph.appendChild(e)}
+const off=C.screen?0:b; /* with the see through screen, children sit inside the border */
+for(const [l,t,hh] of [[-6,260,110],[-6,400,170],[w+2*b-2,320,200]]){const e=document.createElement('div');e.className='btn';e.style.left=(l-off)+'px';e.style.top=(t-off)+'px';e.style.height=hh+'px';ph.appendChild(e)}
 const tilt=C.tilt??0;ph.style.transform=`rotate(${tilt}deg)`;
 ph.animate([{transform:`translateY(80px) rotate(${tilt+4}deg) scale(.94)`,opacity:0},{transform:`rotate(${tilt}deg)`,opacity:1}],{duration:(C.inMs??0),fill:'both',easing:'cubic-bezier(.2,.8,.3,1)'});
 </script></body></html>

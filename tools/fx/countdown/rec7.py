@@ -1,0 +1,99 @@
+# Hybrid phone recorder: plays a Lab component inside a small fictional shop page at real phone size (320x672, 2.44x).
+# Usage: python3 rec7.py <slug> <out.mp4>   (serve the vaelolab repo on port 8765 first)
+import sys, time, base64, json, shutil, os, subprocess
+from playwright.sync_api import sync_playwright
+slug, out = sys.argv[1], sys.argv[2]
+W, H, D = 320, 672, 2.4375   # a narrow phone, so the component reads large in the Reel; frames come out 780x1638
+VW, VH = 780, 1638
+SHOP = {  # fictional shop name, headline, line, then footer rows; say in the caption that the shops are made up
+ 'hold-to-confirm-button': ('Nook Books', 'Clear your wishlist?', '3 saved books will go.', 1.12, 8.4),
+ 'decoy-shuffle-button': ('Crumb Bakery', 'Find the real deal', 'Sourdough out of the oven at 8.', 1.0, 8.4),
+ 'scratch-card-reveal': ('Pine Street Cafe', 'Scratch today\'s card', 'One card for each visit.', 1.0, 6.2),
+ 'tear-off-coupon': ('Bowl & Broth', 'Lunch is on sale', 'Tear it. Keep it. Eat.', 1.0, 7.2),
+ 'naughty-submit-button': ('Olive Clay Studio', 'Book a clay class', 'Saturdays at 10. Aprons included.', 1.0, 12.2)}
+shop, h1, sub, z, DUR = SHOP[slug]
+if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
+ISO = """([shop,h1,sub]) => {
+  const st = document.querySelector('figure.lab-stage'); st.querySelectorAll('figcaption').forEach(e => e.remove());
+  const w = document.createElement('div'); w.id='rec';
+  w.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;font-family:Jost,sans-serif;color:#101a14';
+  w.innerHTML = `<div style="background:#133621;color:#F2F3EF;padding:46px 18px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:21px"><span>${shop}</span><span style="display:grid;gap:5px">${'<i style="display:block;width:24px;height:3px;border-radius:2px;background:#EBD269"></i>'.repeat(3)}</span></div>
+  <div style="padding:20px 14px 2px;text-align:center"><div style="font-weight:700;font-size:31px;line-height:1.1">${h1}</div><div style="font-size:18px;margin-top:8px;color:#46534a">${sub}</div></div>
+  <div id="slot" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:0"></div>
+  <div style="background:#F2F3EF;padding:14px 18px 28px;display:flex;justify-content:space-around;font-weight:600;font-size:17px;color:#133621"><span>Menu</span><span>Hours</span><span>Find us</span></div>`;
+  document.body.appendChild(w); const s = w.querySelector('#slot'); s.appendChild(st);
+  st.style.cssText='width:100%;margin:0;border:0;background:transparent;box-shadow:none;padding:0'; 
+  document.documentElement.style.overflow='hidden';
+  const d = document.createElement('div');
+  d.style.cssText='position:fixed;z-index:100000;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(235,210,105,.72);border:3px solid rgba(16,26,20,.55);box-sizing:border-box;pointer-events:none;left:-100px;top:-100px;transition:transform .1s';
+  document.body.appendChild(d);
+  document.addEventListener('pointermove', e => { d.style.left=e.clientX+'px'; d.style.top=e.clientY+'px'; }, true);
+  document.addEventListener('pointerdown', () => d.style.transform='scale(.72)', true);
+  document.addEventListener('pointerup', () => d.style.transform='', true);
+  // an invisible ticking pixel keeps screencast frames coming
+  const k=document.createElement('div');k.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;z-index:100001';document.body.appendChild(k);let n=0;(function f(){k.style.background=(n++%2)?'#eee':'#eef';requestAnimationFrame(f)})();
+}"""
+pos = [280, 585]; frames = []
+def main(p):
+    br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    ctx = br.new_context(viewport={'width': W, 'height': H}, device_scale_factor=D, color_scheme='light')
+    ctx.add_init_script("(()=>{let k=%d;Math.random=()=>{k=(k*16807)%%2147483647;return (k-1)/2147483646}})()" % int(os.environ.get('SEED', 11)))
+    pg = ctx.new_page(); pg.goto(f"http://localhost:8765/lab/{slug}.html", wait_until='networkidle')
+    pg.evaluate(ISO, [shop, h1, sub])
+    if slug == 'tear-off-coupon': pg.add_style_tag(content='#slot{padding:0 26px 0 0} figure.lab-stage,figure.lab-stage *{overflow:visible!important} .tc-hint{visibility:hidden}')
+    pg.evaluate("window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(700)
+    cdp = ctx.new_cdp_session(pg)
+    def fr(e): frames.append((e['metadata']['timestamp'], e['data'])); cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
+    cdp.on('Page.screencastFrame', fr)
+    cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 92, 'maxWidth': VW, 'maxHeight': VH, 'everyNthFrame': 1})
+    t0 = time.time(); M = {}
+    def at(t):
+        d = t - (time.time() - t0)
+        if d > 0: pg.wait_for_timeout(d * 1000)
+    def go(x, y, dur=.3):
+        x0, y0 = pos; s = time.time()
+        while True:
+            u = min(1, (time.time() - s) / dur); e = u * u * (3 - 2 * u)
+            pg.mouse.move(x0 + (x - x0) * e, y0 + (y - y0) * e)
+            if u >= 1: break
+            pg.wait_for_timeout(12)
+        pos[:] = [x, y]
+    def bx(sel, i=0): return pg.locator(sel).nth(i).bounding_box()
+    def c(sel, i=0): b = bx(sel, i); return b['x'] + b['width'] / 2, b['y'] + b['height'] / 2
+    def tap(): pg.mouse.down(); pg.wait_for_timeout(70); pg.mouse.up()
+    dn, up = pg.mouse.down, pg.mouse.up
+    if slug.startswith('hold'):
+        x, y = c('.hc-btn'); x += 40; y += 8
+        go(x, y, .4); at(.7); dn(); at(1.25); up(); at(2.8); dn(); at(3.65); up(); at(5.4); dn(); at(8.0); up()
+    elif slug.startswith('decoy'):
+        go(*c('.ds-real'), .6); at(2.0); tap(); at(2.5); go(280, 560, .5); at(5.35); go(*c('.ds-real'), .5); at(6.05); tap(); go(280, 565, .5)
+    elif slug.startswith('scratch'):
+        b = bx('.sc-foil'); X = lambda f: b['x'] + b['width'] * f; Y = lambda f: b['y'] + b['height'] * f
+        go(X(.08), Y(.18), .15); dn()
+        for i, f in enumerate((.18, .36, .54, .72, .9)): go(X(.94 if i % 2 == 0 else .06), Y(f + .05), .5); M.setdefault('rows', []).append(round(time.time() - t0, 2))
+        up(); go(280, 570, .5)
+    elif slug.startswith('tear'):
+        b = bx('.tc-stub'); x, y = b['x'] + b['width'] / 2, b['y'] + b['height'] * .6
+        go(x, y, .5); at(.8); dn(); go(x + 3, y + 66, .9); at(2.1); up(); at(2.9); go(x, y, .25); dn(); go(x + 4, y + 78, .9); at(4.3); go(x + 4, y + 160, .35); M['torn'] = round(time.time() - t0, 2); up(); at(5.2); go(350, 720, .4)
+    else:
+        def chase(until):
+            while time.time() - t0 < until: go(*c('.nb-btn'), .24); pg.wait_for_timeout(260)
+        go(225, 545, 1.2); at(1.5); chase(5.2); ib = bx('#nb-email'); ex, ey = ib['x'] + ib['width'] * .88, ib['y'] + ib['height'] * .6; go(ex, ey, .3); tap()
+        for ch in 'mia@': pg.keyboard.type(ch); pg.wait_for_timeout(150)
+        at(7.0); M['home'] = round(time.time() - t0, 2)   # the address is valid from the letter after @, so the button comes home here
+        for ch in 'example.com': pg.keyboard.type(ch); pg.wait_for_timeout(45)
+        M['typed'] = round(time.time() - t0, 2); at(7.8); go(*c('.nb-btn'), .3); tap(); M['sent'] = round(time.time() - t0, 2)
+        at(9.3); go(ex, ey, .25); tap()
+        for _ in range(12): pg.keyboard.press('Backspace'); pg.wait_for_timeout(45)
+        chase(11.9)
+    at(DUR); cdp.send('Page.stopScreencast'); br.close(); return t0, M
+with sync_playwright() as p: t0, M = main(p)
+tmp = f"/tmp/rec7/{slug}"; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+fs = [(max(0, t - t0), d) for t, d in frames]; L = []
+for i, (t, d) in enumerate(fs):
+    f = f"{tmp}/{i:05d}.jpg"; open(f, 'wb').write(base64.b64decode(d)); L.append((0 if i == 0 else t, f))
+with open(f"{tmp}/l.txt", 'w') as o:
+    for i, (t, f) in enumerate(L): o.write(f"file '{f}'\nduration {max(.001, (L[i + 1][0] if i + 1 < len(L) else DUR) - t):.4f}\n")
+    o.write(f"file '{L[-1][1]}'\n")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/l.txt', '-vf', f'fps=30,scale={VW}:{VH}', '-t', str(DUR), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p', out], check=True)
+print('ok', slug, len(frames), 'frames', json.dumps(M))
