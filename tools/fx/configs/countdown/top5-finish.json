@@ -1,0 +1,411 @@
+{
+ "slug": "top5-finish",
+ "dir": "/home/claude/w/v9",
+ "fonts": "/home/claude/w/vaelolab/_build/fonts",
+ "vo": "/home/claude/w/vaelolab-media/social/2026-12/vo-top5-finish.mp3",
+ "words": [
+  [
+   0.05,
+   0.81,
+   "Boring forms"
+  ],
+  [
+   0.82,
+   2.2,
+   "lose customers halfway."
+  ],
+  [
+   2.51,
+   3.73,
+   "These 5 get finished."
+  ],
+  [
+   4.07,
+   5.88,
+   "And number one pushes back!"
+  ],
+  [
+   6.22,
+   6.97,
+   "Number five."
+  ],
+  [
+   7.3,
+   8.67,
+   "A text box that decodes"
+  ],
+  [
+   8.75,
+   9.3,
+   "every letter,"
+  ],
+  [
+   9.47,
+   10.4,
+   "like a spy movie."
+  ],
+  [
+   10.75,
+   11.7,
+   "Type Sunday brunch,"
+  ],
+  [
+   11.84,
+   13.09,
+   "and watch it crack."
+  ],
+  [
+   13.43,
+   14.28,
+   "Your brunch plans,"
+  ],
+  [
+   14.43,
+   15.4,
+   "now top secret."
+  ],
+  [
+   15.75,
+   16.5,
+   "Number four."
+  ],
+  [
+   16.84,
+   17.57,
+   "A search box"
+  ],
+  [
+   17.58,
+   18.53,
+   "with an eject button."
+  ],
+  [
+   18.86,
+   19.53,
+   "Tap the cross,"
+  ],
+  [
+   19.54,
+   21.04,
+   "and the old search flies out."
+  ],
+  [
+   21.39,
+   22.11,
+   "Type dumpling,"
+  ],
+  [
+   22.24,
+   23.57,
+   "and the menu filters."
+  ],
+  [
+   23.93,
+   24.69,
+   "Number three."
+  ],
+  [
+   25.03,
+   26.52,
+   "Switches that show their answer"
+  ],
+  [
+   26.53,
+   27.27,
+   "before you click."
+  ],
+  [
+   27.6,
+   28.34,
+   "No more guessing"
+  ],
+  [
+   28.44,
+   29.18,
+   "what on means."
+  ],
+  [
+   29.51,
+   30.11,
+   "Number two."
+  ],
+  [
+   30.46,
+   31.63,
+   "A gift card slider."
+  ],
+  [
+   31.95,
+   32.42,
+   "Rush it,"
+  ],
+  [
+   32.76,
+   33.84,
+   "and the glaze cracks."
+  ],
+  [
+   34.16,
+   35.42,
+   "Then it mends in gold."
+  ],
+  [
+   35.77,
+   36.51,
+   "And number one."
+  ],
+  [
+   36.84,
+   37.98,
+   "A party size slider"
+  ],
+  [
+   37.99,
+   38.96,
+   "that stops at 8."
+  ],
+  [
+   39.3,
+   40.01,
+   "Push past it,"
+  ],
+  [
+   40.2,
+   41.79,
+   "and it stretches like elastic,"
+  ],
+  [
+   42.01,
+   42.71,
+   "snaps back,"
+  ],
+  [
+   42.9,
+   44.27,
+   "and asks big groups to call."
+  ],
+  [
+   44.61,
+   46.06,
+   "Send this to the restaurant owner"
+  ],
+  [
+   46.18,
+   47.04,
+   "whose booking form"
+  ],
+  [
+   47.05,
+   48.04,
+   "nobody finishes."
+  ],
+  [
+   48.37,
+   49.41,
+   "Which one wins?"
+  ],
+  [
+   49.77,
+   50.42,
+   "Comment LAB,"
+  ],
+  [
+   50.58,
+   51.16,
+   "and I'll send you"
+  ],
+  [
+   51.16,
+   52.89,
+   "the code for all five."
+  ],
+  [
+   53.31,
+   54.03,
+   "Follow for more!"
+  ]
+ ],
+ "raw": {
+  "decoding-text-input": "/home/claude/w/v9/raw-decoding-text-input.mp4",
+  "eject-clear-input": "/home/claude/w/v9/raw-eject-clear-input.mp4",
+  "proactive-toggle-switch": "/home/claude/w/v9/raw-proactive-toggle-switch.mp4",
+  "kintsugi-slider": "/home/claude/w/v9/raw-kintsugi-slider.mp4",
+  "stubborn-slider": "/home/claude/w/v9/raw-stubborn-slider.mp4"
+ },
+ "order": [
+  "decoding-text-input",
+  "eject-clear-input",
+  "proactive-toggle-switch",
+  "kintsugi-slider",
+  "stubborn-slider"
+ ],
+ "names": [
+  "The *spy* text box",
+  "The *eject* button",
+  "The *honest* switches",
+  "The *gold* slider",
+  "The *stubborn* slider"
+ ],
+ "starts": [
+  6.1,
+  15.6,
+  23.8,
+  29.4,
+  35.6
+ ],
+ "send_from": 44.5,
+ "grid_from": 48.2,
+ "end": 53.2,
+ "montage": [
+  [
+   "decoding-text-input",
+   1.4,
+   0,
+   1.3
+  ],
+  [
+   "eject-clear-input",
+   3.2,
+   1.3,
+   2.5
+  ],
+  [
+   "kintsugi-slider",
+   1.9,
+   2.5,
+   4.0
+  ],
+  [
+   "stubborn-slider",
+   4.4,
+   4.0,
+   6.1
+  ]
+ ],
+ "cards": [
+  [
+   "Boring forms *lose customers*",
+   0,
+   2.45
+  ],
+  [
+   "These 5 get *finished*",
+   2.45,
+   4.0
+  ],
+  [
+   "And *#1* pushes back",
+   4.0,
+   6.1
+  ]
+ ],
+ "send_card": "Send this to a *restaurant owner*",
+ "src": {
+  "decoding-text-input": 0,
+  "eject-clear-input": 0,
+  "proactive-toggle-switch": 0,
+  "kintsugi-slider": 0,
+  "stubborn-slider": 0
+ },
+ "act": {
+  "decoding-text-input": [
+   [
+    0.6,
+    "click"
+   ],
+   [
+    3.2,
+    "chime"
+   ],
+   [
+    5.4,
+    "whoosh"
+   ],
+   [
+    7.6,
+    "chime"
+   ]
+  ],
+  "eject-clear-input": [
+   [
+    3.45,
+    "click"
+   ],
+   [
+    3.55,
+    "whoosh"
+   ],
+   [
+    5.4,
+    "click"
+   ],
+   [
+    6.9,
+    "chime"
+   ]
+  ],
+  "proactive-toggle-switch": [
+   [
+    1.2,
+    "click"
+   ],
+   [
+    1.3,
+    "ding"
+   ],
+   [
+    3.6,
+    "click"
+   ],
+   [
+    3.7,
+    "ding"
+   ]
+  ],
+  "kintsugi-slider": [
+   [
+    2.1,
+    "whoosh"
+   ],
+   [
+    2.45,
+    "thud"
+   ],
+   [
+    5.9,
+    "chime"
+   ]
+  ],
+  "stubborn-slider": [
+   [
+    0.85,
+    "click"
+   ],
+   [
+    4.5,
+    "boing"
+   ],
+   [
+    5.3,
+    "boing"
+   ]
+  ]
+ },
+ "payoff": 6.3,
+ "pay_y": 1090,
+ "tiles": {
+  "decoding-text-input": 8.5,
+  "eject-clear-input": 8.0,
+  "proactive-toggle-switch": 7.0,
+  "kintsugi-slider": 6.4,
+  "stubborn-slider": 8.6
+ },
+ "type_at": 1.4,
+ "phone": [
+  520,
+  1092,
+  540,
+  1020,
+  -1.5
+ ]
+}

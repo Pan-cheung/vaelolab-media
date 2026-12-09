@@ -8,7 +8,7 @@ HERE = pathlib.Path(__file__).resolve().parent; FX = HERE.parent
 S = json.load(open(sys.argv[1])); V = S["dir"]; SR = 44100; O = S["order"]; R = S["raw"]; W = S["words"]
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-r", "30"]
 B = S["starts"]; END = S["end"]; TOTAL = END + 3.2
-PW, PH, PX, PY, TILT = 540, 1134, 540, 1040, -1.5       # phone screen size, centre, tilt
+PW, PH, PX, PY, TILT = S.get("phone", [540, 1134, 540, 1040, -1.5])   # phone screen size, centre, tilt (spec "phone" overrides; a smaller phone leaves a gap above the captions)
 def sh(c): subprocess.run(c, check=True)
 def ren(tpl, cfg, nm, alpha=True):
     tag = f"{S['slug']}-{nm}"; o = FX / f"out/{tag}{'_alpha.mov' if alpha else '.mp4'}"; p = f"{V}/{nm}.json"; new = json.dumps(cfg)

@@ -10,7 +10,12 @@ SHOP = {  # fictional shop name, headline, line, then footer rows; say in the ca
  'decoy-shuffle-button': ('Crumb Bakery', 'Find the real deal', 'Sourdough out of the oven at 8.', 1.0, 8.4),
  'scratch-card-reveal': ('Pine Street Cafe', 'Scratch today\'s card', 'One card for each visit.', 1.0, 6.2),
  'tear-off-coupon': ('Bowl & Broth', 'Lunch is on sale', 'Tear it. Keep it. Eat.', 1.0, 7.2),
- 'naughty-submit-button': ('Olive Clay Studio', 'Book a clay class', 'Saturdays at 10. Aprons included.', 1.0, 12.2)}
+ 'naughty-submit-button': ('Olive Clay Studio', 'Book a clay class', 'Saturdays at 10. Aprons included.', 1.0, 12.2),
+ 'decoding-text-input': ('Juniper Table', 'Book your brunch', 'Tell us the occasion.', 1.0, 9.0),
+ 'eject-clear-input': ('Lucky Dumpling', 'Search the menu', 'Find your favourite dish.', 1.0, 8.4),
+ 'proactive-toggle-switch': ('Fern Hair Studio', 'Booking options', 'Set them before you pay.', 1.0, 8.0),
+ 'kintsugi-slider': ('Glaze Pottery Cafe', 'Send a gift card', 'Pick an amount.', 1.0, 6.6),
+ 'stubborn-slider': ('Harbour Kitchen', 'Book a table', 'Brunch and dinner, daily.', 1.0, 9.4)}
 shop, h1, sub, z, DUR = SHOP[slug]
 if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
 ISO = """([shop,h1,sub]) => {
@@ -75,6 +80,23 @@ def main(p):
     elif slug.startswith('tear'):
         b = bx('.tc-stub'); x, y = b['x'] + b['width'] / 2, b['y'] + b['height'] * .6
         go(x, y, .5); at(.8); dn(); go(x + 3, y + 66, .9); at(2.1); up(); at(2.9); go(x, y, .25); dn(); go(x + 4, y + 78, .9); at(4.3); go(x + 4, y + 160, .35); M['torn'] = round(time.time() - t0, 2); up(); at(5.2); go(350, 720, .4)
+    elif slug.startswith('decoding'):
+        go(*c('#dc-in'), .4); tap(); go(250, 520, .4); at(.6)
+        for ch in 'Sunday brunch': pg.keyboard.type(ch); pg.wait_for_timeout(190)
+        at(5.4)
+        for _ in range(6): pg.keyboard.press('Backspace'); pg.wait_for_timeout(90)
+        for ch in 'supper': pg.keyboard.type(ch); pg.wait_for_timeout(190)
+    elif slug.startswith('eject'):
+        go(*c('.ej-clear'), .8); at(3.4); tap(); M['eject'] = round(time.time() - t0, 2); at(5.3); pg.locator('.ej-input').focus(); go(*c('.ej-input'), .3)
+        for ch in 'dumpling': pg.keyboard.type(ch); pg.wait_for_timeout(170)
+    elif slug.startswith('proactive'):
+        for i, t in ((1, 1.2), (2, 3.6), (0, 6.0)): go(*c('.pt-sw', i), .7); at(t); tap()
+    elif slug.startswith('kintsugi'):
+        r = bx('.ks-range'); y = r['y'] + r['height'] / 2; X = lambda v: r['x'] + 12 + (r['width'] - 24) * (v - 25) / 275
+        go(X(80), y, .6); go(X(95), y, .9); at(2.0); dn(); go(X(290), y, .12); go(X(40), y, .12); go(X(270), y, .12); up(); M['crack'] = round(time.time() - t0, 2); at(4.6); dn(); go(X(150), y, 1.3); up()
+    elif slug.startswith('stubborn'):
+        w = bx('.ss-track'); y = w['y'] + w['height'] / 2; x0, _ = c('.ss-thumb')
+        go(x0, y, .6); at(.8); dn(); go(w['x'] + w['width'] * .62, y, 1.4); at(3.6); go(w['x'] + w['width'] * 1.04, y, 1.4); at(6.3); up(); M['snap'] = round(time.time() - t0, 2); go(280, 600, .6)
     else:
         def chase(until):
             while time.time() - t0 < until: go(*c('.nb-btn'), .24); pg.wait_for_timeout(260)
