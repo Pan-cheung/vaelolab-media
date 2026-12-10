@@ -15,7 +15,12 @@ SHOP = {  # fictional shop name, headline, line, then footer rows; say in the ca
  'eject-clear-input': ('Lucky Dumpling', 'Search the menu', 'Find your favourite dish.', 1.0, 8.4),
  'proactive-toggle-switch': ('Fern Hair Studio', 'Booking options', 'Set them before you pay.', 1.0, 8.0),
  'kintsugi-slider': ('Glaze Pottery Cafe', 'Send a gift card', 'Pick an amount.', 1.0, 6.6),
- 'stubborn-slider': ('Harbour Kitchen', 'Book a table', 'Brunch and dinner, daily.', 1.0, 9.4)}
+ 'stubborn-slider': ('Harbour Kitchen', 'Book a table', 'Brunch and dinner, daily.', 1.0, 9.4),
+ 'firefly-background': ('Juniper Patio Bar', 'Patio nights', 'Drinks under the lights.', 1.0, 8.0),
+ 'vine-wrap-card': ('Cedar & Twine', 'Winter workshops', '', .86, 8.4),
+ 'cat-ear-card': ('Whisker Spa', 'Book grooming', 'Cats only. Quiet rooms.', .92, 8.4),
+ 'gulp-order-bag': ('Sunrise Bakehouse', 'Order for pickup', 'Ready from 8 in the morning.', .9, 8.6),
+ 'slingshot-slider': ('Fig & Fennel Catering', 'Plan your party', 'Platters for 10 to 150 guests.', 1.0, 8.6)}
 shop, h1, sub, z, DUR = SHOP[slug]
 if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
 ISO = """([shop,h1,sub]) => {
@@ -46,6 +51,8 @@ def main(p):
     pg = ctx.new_page(); pg.goto(f"http://localhost:8765/lab/{slug}.html", wait_until='networkidle')
     pg.evaluate(ISO, [shop, h1, sub])
     if slug == 'tear-off-coupon': pg.add_style_tag(content='#slot{padding:0 26px 0 0} figure.lab-stage,figure.lab-stage *{overflow:visible!important} .tc-hint{visibility:hidden}')
+    if z != 1 and slug in ('vine-wrap-card', 'cat-ear-card', 'gulp-order-bag'): pg.evaluate(f"document.querySelector('figure.lab-stage').style.zoom={z}")
+    pg.evaluate("document.querySelectorAll('figure.lab-stage p').forEach(p => { if (/^Point at/.test(p.textContent.trim())) p.remove() })")
     pg.evaluate("window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(700)
     cdp = ctx.new_cdp_session(pg)
     def fr(e): frames.append((e['metadata']['timestamp'], e['data'])); cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
@@ -97,6 +104,23 @@ def main(p):
     elif slug.startswith('stubborn'):
         w = bx('.ss-track'); y = w['y'] + w['height'] / 2; x0, _ = c('.ss-thumb')
         go(x0, y, .6); at(.8); dn(); go(w['x'] + w['width'] * .62, y, 1.4); at(3.6); go(w['x'] + w['width'] * 1.04, y, 1.4); at(6.3); up(); M['snap'] = round(time.time() - t0, 2); go(280, 600, .6)
+    elif slug.startswith('firefly'):
+        b = bx('.ff'); go(b['x'] + 30, b['y'] + b['height'] * .8, .2)
+        for t, (fx, fy) in zip((2.4, 4.8, 7.2), ((.8, .3), (.25, .55), (.6, .8))): go(b['x'] + b['width'] * fx, b['y'] + b['height'] * fy, 1.6); at(t)
+    elif slug.startswith('vine'):
+        b = bx('.vw-card'); go(b['x'] + b['width'] * .7, b['y'] + b['height'] * .35, .6); M['grow'] = round(time.time() - t0, 2); at(2.4)
+        go(b['x'] + b['width'] * .3, b['y'] + b['height'] * .5, .8); at(4.8); go(*c('.vw-btn'), .6); at(5.8); tap(); M['book'] = round(time.time() - t0, 2)
+    elif slug.startswith('cat'):
+        b = bx('.ce-card'); go(b['x'] + b['width'] * .5, b['y'] + b['height'] + 140, .2); at(.6)
+        go(b['x'] + b['width'] * .3, b['y'] + b['height'] * .35, .8); M['perk'] = round(time.time() - t0, 2); at(2.8)
+        go(b['x'] + b['width'] * .5, b['y'] + b['height'] + 160, .6); at(4.0); go(b['x'] + b['width'] * .75, b['y'] + b['height'] * .3, .6); at(5.6)
+        go(*c('.ce-card button'), .5); at(6.4); tap(); M['book'] = round(time.time() - t0, 2)
+    elif slug.startswith('gulp'):
+        for i, t in ((1, 1.0), (2, 2.2), (0, 3.4)): go(*c('.gp-add', i), .6); at(t)
+        for i, t in enumerate((4.25, 5.8, 7.5)): go(*c('.gp-add', i), .4); at(t); tap(); M.setdefault('taps', []).append(round(time.time() - t0, 2))
+        go(280, 600, .4)
+    elif slug.startswith('slingshot'):
+        x, y = c('.sl-stone'); go(x + 60, y + 90, .4); at(1.2); go(x, y, .8); at(3.0); dn(); go(x - 40, y + 10, .8); go(x - 72, y + 18, .7); at(4.65); up(); M['fly'] = round(time.time() - t0, 2); at(5.6); go(280, 600, .8)
     else:
         def chase(until):
             while time.time() - t0 < until: go(*c('.nb-btn'), .24); pg.wait_for_timeout(260)

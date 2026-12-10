@@ -1,0 +1,413 @@
+{
+ "slug": "top5-tiny",
+ "dir": "/home/claude/w/v10",
+ "fonts": "/home/claude/vaelolab/_build/fonts",
+ "vo": "/home/claude/vaelolab-media/social/2026-12/vo-top5-tiny.mp3",
+ "words": [
+  [
+   0.07,
+   0.87,
+   "This isn't a cat"
+  ],
+  [
+   1.19,
+   2.05,
+   "It's a booking card"
+  ],
+  [
+   2.41,
+   3.98,
+   "Here are 5 tiny touches"
+  ],
+  [
+   4.0,
+   5.65,
+   "that make a shop website feel alive"
+  ],
+  [
+   6.02,
+   7.89,
+   "And number one is pure chaos!"
+  ],
+  [
+   8.22,
+   9.0,
+   "Number five"
+  ],
+  [
+   9.35,
+   11.22,
+   "A patio banner with fireflies"
+  ],
+  [
+   11.56,
+   12.24,
+   "Move your thumb"
+  ],
+  [
+   12.47,
+   13.47,
+   "and they drift after it"
+  ],
+  [
+   13.83,
+   14.74,
+   "Calm, warm"
+  ],
+  [
+   14.78,
+   15.61,
+   "a little bit summer"
+  ],
+  [
+   15.95,
+   16.66,
+   "Number four"
+  ],
+  [
+   17.02,
+   18.4,
+   "A workshop card that grows"
+  ],
+  [
+   18.41,
+   20.06,
+   "a winter vine the moment you touch it"
+  ],
+  [
+   20.41,
+   21.14,
+   "Tap Book a seat"
+  ],
+  [
+   21.33,
+   22.34,
+   "and your request is in"
+  ],
+  [
+   22.7,
+   23.41,
+   "Number three"
+  ],
+  [
+   23.77,
+   25.48,
+   "A grooming card with cat ears"
+  ],
+  [
+   25.83,
+   26.43,
+   "Come close"
+  ],
+  [
+   26.44,
+   27.4,
+   "and they perk right up"
+  ],
+  [
+   27.72,
+   28.19,
+   "Back off"
+  ],
+  [
+   28.2,
+   28.95,
+   "and they relax"
+  ],
+  [
+   29.27,
+   29.99,
+   "Number two"
+  ],
+  [
+   30.31,
+   31.47,
+   "An order bag that gulps"
+  ],
+  [
+   31.56,
+   32.3,
+   "every pastry"
+  ],
+  [
+   32.65,
+   33.43,
+   "Lemon tart"
+  ],
+  [
+   33.75,
+   34.06,
+   "Gulp"
+  ],
+  [
+   34.39,
+   34.95,
+   "Croissant"
+  ],
+  [
+   35.27,
+   35.57,
+   "Gulp"
+  ],
+  [
+   35.89,
+   36.67,
+   "Cardamom bun"
+  ],
+  [
+   37.01,
+   37.33,
+   "Gulp"
+  ],
+  [
+   37.69,
+   38.5,
+   "And number one"
+  ],
+  [
+   38.85,
+   40.7,
+   "A guest count you set with a slingshot"
+  ],
+  [
+   41.07,
+   42.03,
+   "Pull the stone back"
+  ],
+  [
+   42.24,
+   42.76,
+   "let go"
+  ],
+  [
+   43.09,
+   45.58,
+   "and it flies all the way to 150"
+  ],
+  [
+   45.93,
+   46.73,
+   "Send this to the web designer"
+  ],
+  [
+   46.73,
+   49.21,
+   "who needs one fresh idea this week"
+  ],
+  [
+   49.52,
+   50.51,
+   "Which one wins?"
+  ],
+  [
+   50.84,
+   51.48,
+   "Comment LAB"
+  ],
+  [
+   51.7,
+   52.33,
+   "and I'll send you"
+  ],
+  [
+   52.34,
+   53.86,
+   "the code for all five"
+  ],
+  [
+   54.25,
+   55.01,
+   "Follow for more!"
+  ]
+ ],
+ "raw": {
+  "firefly-background": "/home/claude/w/v10/raw-firefly-background.mp4",
+  "vine-wrap-card": "/home/claude/w/v10/raw-vine-wrap-card.mp4",
+  "cat-ear-card": "/home/claude/w/v10/raw-cat-ear-card.mp4",
+  "gulp-order-bag": "/home/claude/w/v10/raw-gulp-order-bag.mp4",
+  "slingshot-slider": "/home/claude/w/v10/raw-slingshot-slider.mp4"
+ },
+ "order": [
+  "firefly-background",
+  "vine-wrap-card",
+  "cat-ear-card",
+  "gulp-order-bag",
+  "slingshot-slider"
+ ],
+ "names": [
+  "The *firefly* banner",
+  "The *vine* card",
+  "The *cat ear* card",
+  "The *gulping* bag",
+  "The *slingshot*"
+ ],
+ "starts": [
+  8.1,
+  15.85,
+  22.6,
+  29.15,
+  37.6
+ ],
+ "send_from": 45.8,
+ "grid_from": 49.4,
+ "end": 54.1,
+ "montage": [
+  [
+   "cat-ear-card",
+   1.0,
+   0,
+   2.3
+  ],
+  [
+   "vine-wrap-card",
+   0.4,
+   2.3,
+   3.6
+  ],
+  [
+   "gulp-order-bag",
+   3.9,
+   3.6,
+   4.8
+  ],
+  [
+   "firefly-background",
+   2.0,
+   4.8,
+   6.0
+  ],
+  [
+   "slingshot-slider",
+   3.6,
+   6.0,
+   8.1
+  ]
+ ],
+ "cards": [
+  [
+   "This isn't a *cat*",
+   0,
+   1.15
+  ],
+  [
+   "It's a *booking card*",
+   1.15,
+   2.4
+  ],
+  [
+   "5 tiny touches, *alive*",
+   2.4,
+   6.0
+  ],
+  [
+   "And *#1* is pure chaos",
+   6.0,
+   8.1
+  ]
+ ],
+ "send_card": "Send this to a *web designer*",
+ "src": {
+  "firefly-background": 0,
+  "vine-wrap-card": 0,
+  "cat-ear-card": 0.6,
+  "gulp-order-bag": 0,
+  "slingshot-slider": 0
+ },
+ "act": {
+  "firefly-background": [
+   [
+    2.4,
+    "chime"
+   ],
+   [
+    4.8,
+    "chime"
+   ],
+   [
+    7.2,
+    "ding"
+   ]
+  ],
+  "vine-wrap-card": [
+   [
+    0.7,
+    "whoosh"
+   ],
+   [
+    5.9,
+    "click"
+   ],
+   [
+    5.95,
+    "ding"
+   ]
+  ],
+  "cat-ear-card": [
+   [
+    1.45,
+    "boing"
+   ],
+   [
+    4.6,
+    "boing"
+   ],
+   [
+    6.5,
+    "click"
+   ]
+  ],
+  "gulp-order-bag": [
+   [
+    4.33,
+    "click"
+   ],
+   [
+    4.6,
+    "thud"
+   ],
+   [
+    5.88,
+    "click"
+   ],
+   [
+    6.15,
+    "thud"
+   ],
+   [
+    7.58,
+    "click"
+   ],
+   [
+    7.85,
+    "thud"
+   ]
+  ],
+  "slingshot-slider": [
+   [
+    3.2,
+    "click"
+   ],
+   [
+    4.65,
+    "whoosh"
+   ]
+  ]
+ },
+ "payoff": 6.0,
+ "pay_y": 1130,
+ "tiles": {
+  "firefly-background": 5,
+  "vine-wrap-card": 7.5,
+  "cat-ear-card": 5,
+  "gulp-order-bag": 8.2,
+  "slingshot-slider": 8.0
+ },
+ "type_at": 1.4,
+ "phone": [
+  520,
+  1092,
+  540,
+  1020,
+  -1.5
+ ]
+}
