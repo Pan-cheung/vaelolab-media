@@ -20,7 +20,13 @@ SHOP = {  # fictional shop name, headline, line, then footer rows; say in the ca
  'vine-wrap-card': ('Cedar & Twine', 'Winter workshops', '', .86, 8.4),
  'cat-ear-card': ('Whisker Spa', 'Book grooming', 'Cats only. Quiet rooms.', .92, 8.4),
  'gulp-order-bag': ('Sunrise Bakehouse', 'Order for pickup', 'Ready from 8 in the morning.', .9, 8.6),
- 'slingshot-slider': ('Fig & Fennel Catering', 'Plan your party', 'Platters for 10 to 150 guests.', 1.0, 8.6)}
+ 'slingshot-slider': ('Fig & Fennel Catering', 'Plan your party', 'Platters for 10 to 150 guests.', 1.0, 8.6),
+ 'depth-tilt-card': ('Rye & Ember Bakery', 'This weekend', 'Boxes ready from 9 on Saturday.', .9, 8.4),
+ 'anamorphic-offer-card': ('Petal Lane Florist', 'This week\'s offer', 'Can you read it?', .9, 8.6),
+ 'puzzle-unlock-button': ('Spoke & Chain Bikes', 'Fix the offer', 'Six pieces. One code.', .9, 9.0),
+ 'pixel-crate-reveal': ('Copper Kettle Cafe', 'Today\'s deal', 'Crack the crate.', .9, 8.4),
+ 'cloth-unveil-card': ('Hearth & Hollow', 'Something new', 'Out of the oven Friday.', .74, 8.8)}
+DEC4 = ('depth-tilt-card', 'anamorphic-offer-card', 'puzzle-unlock-button', 'pixel-crate-reveal', 'cloth-unveil-card')
 shop, h1, sub, z, DUR = SHOP[slug]
 if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
 ISO = """([shop,h1,sub]) => {
@@ -47,11 +53,13 @@ pos = [280, 585]; frames = []
 def main(p):
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     ctx = br.new_context(viewport={'width': W, 'height': H}, device_scale_factor=D, color_scheme='light')
-    ctx.add_init_script("(()=>{let k=%d;Math.random=()=>{k=(k*16807)%%2147483647;return (k-1)/2147483646}})()" % int(os.environ.get('SEED', 11)))
+    if slug == 'anamorphic-offer-card': ctx.add_init_script("Math.random=()=>0.5")   # sweet spot in the middle, as in rec4
+    else: ctx.add_init_script("(()=>{let k=%d;Math.random=()=>{k=(k*16807)%%2147483647;return (k-1)/2147483646}})()" % int(os.environ.get('SEED', 11)))
     pg = ctx.new_page(); pg.goto(f"http://localhost:8765/lab/{slug}.html", wait_until='networkidle')
     pg.evaluate(ISO, [shop, h1, sub])
     if slug == 'tear-off-coupon': pg.add_style_tag(content='#slot{padding:0 26px 0 0} figure.lab-stage,figure.lab-stage *{overflow:visible!important} .tc-hint{visibility:hidden}')
-    if z != 1 and slug in ('vine-wrap-card', 'cat-ear-card', 'gulp-order-bag'): pg.evaluate(f"document.querySelector('figure.lab-stage').style.zoom={z}")
+    if slug in DEC4: pg.add_style_tag(content='.dp-help,.an-intro,.an-help,.pz-intro,.cu-help,.pc-hint,.pc-skip,.pz-actions,.cu-again,.cu-status{display:none!important}')
+    if z != 1 and slug in ('vine-wrap-card', 'cat-ear-card', 'gulp-order-bag') + DEC4: pg.evaluate(f"document.querySelector('figure.lab-stage').style.zoom={z}")
     pg.evaluate("document.querySelectorAll('figure.lab-stage p').forEach(p => { if (/^Point at/.test(p.textContent.trim())) p.remove() })")
     pg.evaluate("window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(700)
     cdp = ctx.new_cdp_session(pg)
@@ -121,6 +129,33 @@ def main(p):
         go(280, 600, .4)
     elif slug.startswith('slingshot'):
         x, y = c('.sl-stone'); go(x + 60, y + 90, .4); at(1.2); go(x, y, .8); at(3.0); dn(); go(x - 40, y + 10, .8); go(x - 72, y + 18, .7); at(4.65); up(); M['fly'] = round(time.time() - t0, 2); at(5.6); go(280, 600, .8)
+    elif slug.startswith('depth'):
+        b = bx('.dp-card'); P = lambda fx, fy: (b['x'] + b['width'] * fx, b['y'] + b['height'] * fy)
+        go(*P(1.05, .5), .2)
+        for t, (fx, fy) in zip((1.0, 2.2, 3.4, 4.6, 5.6), ((.95, .08), (.05, .12), (.08, .92), (.92, .95), (.6, .35))): go(*P(fx, fy), .8); at(t)
+        go(*c('.dp-cta'), .6); at(6.4); tap(); M['tap'] = round(time.time() - t0, 2)
+    elif slug.startswith('anamorphic'):
+        b = bx('.an-card'); P = lambda fx, fy: (b['x'] + b['width'] * fx, b['y'] + b['height'] * fy)
+        go(*P(.9, .15), .2)
+        for t, (fx, fy) in zip((1.3, 2.6, 3.9, 5.0), ((.12, .85), (.88, .78), (.25, .25), (.62, .6))): go(*P(fx, fy), 1.0); at(t)
+        go(*P(.5, .5), .9); M['aligned'] = round(time.time() - t0, 2)
+    elif slug.startswith('puzzle'):
+        def slots(): return pg.evaluate("() => [...document.querySelectorAll('.pz-piece')].map(p => +p.style.getPropertyValue('--x') + 3 * +p.style.getPropertyValue('--y'))")
+        t = .5
+        for s_ in range(6):
+            sl = slots()
+            if sl[s_] == s_: continue
+            o = sl.index(s_); go(*c('.pz-piece', s_), .3); tap(); at(t + .45); go(*c('.pz-piece', o), .3); tap(); t += 1.15; at(t)
+        M['solved'] = round(time.time() - t0, 2); go(280, 600, .6)
+    elif slug.startswith('pixel'):
+        go(*c('.pc-block'), .6)
+        for t in (1.0, 2.4, 3.8, 5.2): at(t); tap(); M.setdefault('taps', []).append(round(time.time() - t0, 2))
+        go(280, 610, .8)
+    elif slug.startswith('cloth'):
+        b = bx('.cu-cover'); x, y0 = b['x'] + b['width'] * .55, b['y'] + b['height'] * .85
+        go(x + 40, y0 + 60, .2); go(x, y0, .5); dn(); go(x, y0 - b['height'] * .2, .8); at(1.8); up(); M['shy'] = round(time.time() - t0, 2)
+        at(3.4); go(x - 30, y0, .5); dn(); go(x - 30, y0 - b['height'] * .7, 1.0); up(); M['lift'] = round(time.time() - t0, 2)
+        at(6.2); go(*c('.cu-cta'), .6); at(7.2); tap(); M['reserve'] = round(time.time() - t0, 2)
     else:
         def chase(until):
             while time.time() - t0 < until: go(*c('.nb-btn'), .24); pg.wait_for_timeout(260)
