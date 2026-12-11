@@ -25,7 +25,7 @@ SHOP = {  # fictional shop name, headline, line, then footer rows; say in the ca
  'anamorphic-offer-card': ('Petal Lane Florist', 'This week\'s offer', 'Can you read it?', .9, 8.6),
  'puzzle-unlock-button': ('Spoke & Chain Bikes', 'Fix the offer', 'Six pieces. One code.', .9, 9.0),
  'pixel-crate-reveal': ('Copper Kettle Cafe', 'Today\'s deal', 'Crack the crate.', .9, 8.4),
- 'cloth-unveil-card': ('Hearth & Hollow', 'Something new', 'Out of the oven Friday.', .74, 8.8)}
+ 'cloth-unveil-card': ('Hearth & Hollow', 'Something new', 'Out of the oven Friday.', .74, 9.2)}
 DEC4 = ('depth-tilt-card', 'anamorphic-offer-card', 'puzzle-unlock-button', 'pixel-crate-reveal', 'cloth-unveil-card')
 shop, h1, sub, z, DUR = SHOP[slug]
 if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
@@ -153,9 +153,9 @@ def main(p):
         go(280, 610, .8)
     elif slug.startswith('cloth'):
         b = bx('.cu-cover'); x, y0 = b['x'] + b['width'] * .55, b['y'] + b['height'] * .85
-        go(x + 40, y0 + 60, .2); go(x, y0, .5); dn(); go(x, y0 - b['height'] * .2, .8); at(1.8); up(); M['shy'] = round(time.time() - t0, 2)
-        at(3.4); go(x - 30, y0, .5); dn(); go(x - 30, y0 - b['height'] * .7, 1.0); up(); M['lift'] = round(time.time() - t0, 2)
-        at(6.2); go(*c('.cu-cta'), .6); at(7.2); tap(); M['reserve'] = round(time.time() - t0, 2)
+        go(x + 70, y0 + 90, .2); go(x + 30, y0 - 120, 1.0); go(x, y0, .8); at(2.2); dn(); go(x, y0 - b['height'] * .2, .7); at(3.0); up(); M['shy'] = round(time.time() - t0, 2)
+        at(4.4); go(x - 30, y0, .5); at(5.1); dn(); go(x - 30, y0 - b['height'] * .7, .8); up(); M['lift'] = round(time.time() - t0, 2)
+        at(7.0); go(*c('.cu-cta'), .5); at(7.8); tap(); M['reserve'] = round(time.time() - t0, 2)
     else:
         def chase(until):
             while time.time() - t0 < until: go(*c('.nb-btn'), .24); pg.wait_for_timeout(260)
