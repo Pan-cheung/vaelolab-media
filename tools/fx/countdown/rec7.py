@@ -25,7 +25,13 @@ SHOP = {  # fictional shop name, headline, line, then footer rows; say in the ca
  'anamorphic-offer-card': ('Petal Lane Florist', 'This week\'s offer', 'Can you read it?', .9, 8.6),
  'puzzle-unlock-button': ('Spoke & Chain Bikes', 'Fix the offer', 'Six pieces. One code.', .9, 9.0),
  'pixel-crate-reveal': ('Copper Kettle Cafe', 'Today\'s deal', 'Crack the crate.', .9, 8.4),
- 'cloth-unveil-card': ('Hearth & Hollow', 'Something new', 'Out of the oven Friday.', .74, 9.2)}
+ 'cloth-unveil-card': ('Hearth & Hollow', 'Something new', 'Out of the oven Friday.', .74, 9.2),
+ 'magnetic-button': ('Gearbox Cycles', 'Spring tune ups', 'Drop in or book a slot.', .9, 8.4),
+ 'timing-ring-button': ('Morning Rook Cafe', 'Coffee break?', 'Tap when the ring lands.', .95, 9.0),
+ 'rube-goldberg-form': ('Little Loaf Bakery', 'Get our letter', 'Recipes and new bakes.', .7, 12.0),
+ 'orbit-radio-buttons': ('Wild Iris Florist', 'Order flowers', 'Same day in town.', 1.0, 9.0),
+ 'awkward-slider': ('Red Lantern Noodles', 'Order online', 'Pickup in 15 minutes.', 1.04, 9.6)}
+DEC14 = ('magnetic-button', 'timing-ring-button', 'rube-goldberg-form', 'orbit-radio-buttons', 'awkward-slider')
 DEC4 = ('depth-tilt-card', 'anamorphic-offer-card', 'puzzle-unlock-button', 'pixel-crate-reveal', 'cloth-unveil-card')
 shop, h1, sub, z, DUR = SHOP[slug]
 if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
@@ -59,7 +65,8 @@ def main(p):
     pg.evaluate(ISO, [shop, h1, sub])
     if slug == 'tear-off-coupon': pg.add_style_tag(content='#slot{padding:0 26px 0 0} figure.lab-stage,figure.lab-stage *{overflow:visible!important} .tc-hint{visibility:hidden}')
     if slug in DEC4: pg.add_style_tag(content='.dp-help,.an-intro,.an-help,.pz-intro,.cu-help,.pc-hint,.pc-skip,.pz-actions,.cu-again,.cu-status{display:none!important}')
-    if z != 1 and slug in ('vine-wrap-card', 'cat-ear-card', 'gulp-order-bag') + DEC4: pg.evaluate(f"document.querySelector('figure.lab-stage').style.zoom={z}")
+    if slug in DEC14: pg.add_style_tag(content='.tr-help,.rgf-hint{display:none!important}')
+    if z != 1 and slug in ('vine-wrap-card', 'cat-ear-card', 'gulp-order-bag') + DEC4 + DEC14: pg.evaluate(f"document.querySelector('figure.lab-stage').style.zoom={z}")
     pg.evaluate("document.querySelectorAll('figure.lab-stage p').forEach(p => { if (/^Point at/.test(p.textContent.trim())) p.remove() })")
     pg.evaluate("window.dispatchEvent(new Event('resize'))"); pg.wait_for_timeout(700)
     cdp = ctx.new_cdp_session(pg)
@@ -156,6 +163,35 @@ def main(p):
         go(x + 70, y0 + 90, .2); go(x + 30, y0 - 120, 1.0); go(x, y0, .8); at(2.2); dn(); go(x, y0 - b['height'] * .2, .7); at(3.0); up(); M['shy'] = round(time.time() - t0, 2)
         at(4.4); go(x - 30, y0, .5); at(5.1); dn(); go(x - 30, y0 - b['height'] * .7, .8); up(); M['lift'] = round(time.time() - t0, 2)
         at(7.0); go(*c('.cu-cta'), .5); at(7.8); tap(); M['reserve'] = round(time.time() - t0, 2)
+    elif slug.startswith('magnetic'):
+        cx, cy = c('.mg-btn'); go(cx + 120, cy + 150, .2)
+        for t, (dx, dy) in zip((1.2, 2.4, 3.6, 4.8), ((70, 40), (-80, -45), (90, 70), (-40, 60))): go(cx + dx, cy + dy, .9); at(t)
+        cx, cy = c('.mg-btn'); go(cx + 4, cy + 2, .7); at(5.9); tap(); M['tap'] = round(time.time() - t0, 2); at(7.0); go(cx + 110, cy + 160, .8)
+    elif slug.startswith('timing'):
+        x, y = c('.tr-btn'); go(x + 40, y + 120, .2); go(x + 6, y + 4, .6); at(.8)
+        pg.evaluate("window.__g = () => parseFloat(getComputedStyle(document.querySelector('.tr-hit')).getPropertyValue('--g') || getComputedStyle(document.querySelector('.tr-ring')).getPropertyValue('--g'))")
+        for k in range(4):
+            # wait for the ring to close (gap near zero), then tap
+            for _ in range(200):
+                g = pg.evaluate("(() => { const e=document.querySelector('.tr-ring'); for (const el of [e, e.parentElement, document.querySelector('.tr')]) { const v=getComputedStyle(el).getPropertyValue('--g'); if (v) return parseFloat(v); } return 99 })()")
+                if g <= 2.5: break
+                pg.wait_for_timeout(8)
+            tap(); M.setdefault('taps', []).append(round(time.time() - t0, 2)); pg.wait_for_timeout(900)
+        go(x + 60, y + 140, .6)
+    elif slug.startswith('rube'):
+        go(*c('#rgf-name'), .5); tap(); at(.7)
+        for ch in 'Maya': pg.keyboard.type(ch); pg.wait_for_timeout(140)
+        M['name'] = round(time.time() - t0, 2); at(3.0); go(*c('.rgf-chips label', 1), .5); tap(); M['chip'] = round(time.time() - t0, 2)
+        at(5.4); go(*c('#rgf-topic'), .5); pg.select_option('#rgf-topic', 'Design'); M['topic'] = round(time.time() - t0, 2)
+        at(9.6); go(*c('.rgf-btn'), .6); tap(); M['send'] = round(time.time() - t0, 2); go(280, 620, .6)
+    elif slug.startswith('orbit'):
+        def tp(i): go(*c('.orb-planet', i), .45); tap()
+        go(*c('.orb-planet', 1), .2); at(.8); tp(3); M['grand'] = round(time.time() - t0, 2); at(3.0); tp(0); at(5.0); tp(2); M['gen'] = round(time.time() - t0, 2); at(7.2); tp(3)
+    elif slug.startswith('awkward'):
+        r = bx('.aw-range'); y = r['y'] + r['height'] / 2; th = 22
+        X = lambda v: r['x'] + th / 2 + (r['width'] - th) * v / 4
+        go(X(1), y, .5); at(1.0); dn(); at(4.3); go(X(3), y, .4); M['vhot'] = round(time.time() - t0, 2); at(6.3); go(X(4) + 6, y, .4); M['fire'] = round(time.time() - t0, 2)
+        at(9.4); up()
     else:
         def chase(until):
             while time.time() - t0 < until: go(*c('.nb-btn'), .24); pg.wait_for_timeout(260)
