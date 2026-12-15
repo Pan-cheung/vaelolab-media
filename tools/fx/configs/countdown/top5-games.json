@@ -1,0 +1,485 @@
+{
+ "slug": "top5-games",
+ "dir": "/home/claude/w/v15",
+ "fonts": "/home/claude/vaelolab/_build/fonts",
+ "vo": "/home/claude/w/v15/vo.wav",
+ "words": [
+  [
+   0.07,
+   1.16,
+   "This isn't a shell game"
+  ],
+  [
+   1.51,
+   2.25,
+   "It's a website!"
+  ],
+  [
+   2.66,
+   3.62,
+   "Five tiny games"
+  ],
+  [
+   3.63,
+   5.36,
+   "hiding in small shop websites"
+  ],
+  [
+   5.72,
+   7.47,
+   "And number one is ridiculous"
+  ],
+  [
+   7.81,
+   8.59,
+   "Number five"
+  ],
+  [
+   8.93,
+   9.82,
+   "Clear your wishlist?"
+  ],
+  [
+   10.21,
+   10.81,
+   "Hold the button"
+  ],
+  [
+   10.83,
+   12.14,
+   "while the gold ring fills"
+  ],
+  [
+   12.48,
+   13.3,
+   "Let go early"
+  ],
+  [
+   13.43,
+   14.47,
+   "and nothing gets deleted"
+  ],
+  [
+   14.83,
+   15.58,
+   "Number four"
+  ],
+  [
+   15.94,
+   16.68,
+   "A Send button"
+  ],
+  [
+   16.7,
+   17.66,
+   "with stage fright"
+  ],
+  [
+   17.98,
+   18.62,
+   "No email?"
+  ],
+  [
+   18.96,
+   19.98,
+   "It dodges your thumb"
+  ],
+  [
+   20.32,
+   21.43,
+   "Type a real address"
+  ],
+  [
+   21.63,
+   22.89,
+   "and it walks right back"
+  ],
+  [
+   23.23,
+   23.95,
+   "Number three"
+  ],
+  [
+   24.3,
+   25.32,
+   "Tap the bakery deal"
+  ],
+  [
+   25.46,
+   26.89,
+   "and it splits into four"
+  ],
+  [
+   27.23,
+   28.32,
+   "They swap places"
+  ],
+  [
+   28.65,
+   29.45,
+   "Watch the real one"
+  ],
+  [
+   29.46,
+   29.84,
+   "got it"
+  ],
+  [
+   30.15,
+   30.92,
+   "There's the code"
+  ],
+  [
+   31.25,
+   31.9,
+   "Number two"
+  ],
+  [
+   32.25,
+   33.07,
+   "A scratch card"
+  ],
+  [
+   33.08,
+   34.25,
+   "on a cafe website"
+  ],
+  [
+   34.57,
+   35.53,
+   "Rub off the foil"
+  ],
+  [
+   35.87,
+   37.57,
+   "and today's tip is underneath"
+  ],
+  [
+   38.54,
+   39.32,
+   "And number one"
+  ],
+  [
+   39.65,
+   40.58,
+   "A lunch coupon"
+  ],
+  [
+   40.59,
+   41.47,
+   "with a real tear"
+  ],
+  [
+   41.82,
+   42.8,
+   "Tug the stub once"
+  ],
+  [
+   42.82,
+   43.52,
+   "and it holds"
+  ],
+  [
+   43.88,
+   44.58,
+   "Pull harder"
+  ],
+  [
+   44.81,
+   45.1,
+   "rip!"
+  ],
+  [
+   45.43,
+   46.38,
+   "The code is yours"
+  ],
+  [
+   46.74,
+   47.92,
+   "Send this to the shop owner"
+  ],
+  [
+   47.93,
+   49.37,
+   "planning a Boxing Day sale"
+  ],
+  [
+   49.69,
+   50.66,
+   "Which one wins?"
+  ],
+  [
+   51.02,
+   51.65,
+   "Comment LAB"
+  ],
+  [
+   51.87,
+   52.46,
+   "and I'll send you"
+  ],
+  [
+   52.48,
+   53.95,
+   "the code for all five"
+  ],
+  [
+   54.36,
+   55.13,
+   "Follow for more!"
+  ]
+ ],
+ "raw": {
+  "hold-to-confirm-button": "/home/claude/w/v15/raw-hold-to-confirm-button.mp4",
+  "naughty-submit-button": "/home/claude/w/v15/raw-naughty-submit-button.mp4",
+  "decoy-shuffle-button": "/home/claude/w/v15/raw-decoy-shuffle-button.mp4",
+  "scratch-card-reveal": "/home/claude/w/v15/raw-scratch-card-reveal.mp4",
+  "tear-off-coupon": "/home/claude/w/v15/raw-tear-off-coupon.mp4"
+ },
+ "order": [
+  "hold-to-confirm-button",
+  "naughty-submit-button",
+  "decoy-shuffle-button",
+  "scratch-card-reveal",
+  "tear-off-coupon"
+ ],
+ "names": [
+  "The *patient* button",
+  "The *shy* Send button",
+  "The *shell game* deal",
+  "The *foil* card",
+  "The *rip* coupon"
+ ],
+ "starts": [
+  7.7,
+  14.75,
+  23.15,
+  31.15,
+  38.45
+ ],
+ "send_from": 46.65,
+ "grid_from": 49.6,
+ "end": 54.25,
+ "montage": [
+  [
+   "decoy-shuffle-button",
+   2.0,
+   0,
+   1.5
+  ],
+  [
+   "tear-off-coupon",
+   7.0,
+   1.5,
+   2.6
+  ],
+  [
+   "scratch-card-reveal",
+   0.5,
+   2.6,
+   3.8
+  ],
+  [
+   "naughty-submit-button",
+   2.0,
+   3.8,
+   5.0
+  ],
+  [
+   "hold-to-confirm-button",
+   5.6,
+   5.0,
+   5.65
+  ],
+  [
+   "tear-off-coupon",
+   2.2,
+   5.65,
+   7.7
+  ]
+ ],
+ "cards": [
+  [
+   "This isn't a *shell game.*",
+   0,
+   1.5
+  ],
+  [
+   "It's a *website.*",
+   1.5,
+   2.6
+  ],
+  [
+   "5 tiny games in *shop websites*",
+   2.6,
+   5.65
+  ],
+  [
+   "And *#1* is ridiculous",
+   5.65,
+   7.7
+  ]
+ ],
+ "send_card": "Send this to a *Boxing Day* seller",
+ "src": {
+  "hold-to-confirm-button": 0,
+  "naughty-submit-button": 0,
+  "decoy-shuffle-button": 0,
+  "scratch-card-reveal": 0,
+  "tear-off-coupon": 0
+ },
+ "act": {
+  "hold-to-confirm-button": [
+   [
+    0.7,
+    "click"
+   ],
+   [
+    1.25,
+    "boing"
+   ],
+   [
+    2.8,
+    "click"
+   ],
+   [
+    3.65,
+    "boing"
+   ],
+   [
+    5.4,
+    "click"
+   ],
+   [
+    6.4,
+    "chime"
+   ]
+  ],
+  "decoy-shuffle-button": [
+   [
+    2.0,
+    "click"
+   ],
+   [
+    2.1,
+    "whoosh"
+   ],
+   [
+    2.6,
+    "whoosh"
+   ],
+   [
+    3.1,
+    "whoosh"
+   ],
+   [
+    3.65,
+    "whoosh"
+   ],
+   [
+    4.2,
+    "whoosh"
+   ],
+   [
+    6.05,
+    "click"
+   ],
+   [
+    6.1,
+    "chime"
+   ]
+  ],
+  "scratch-card-reveal": [
+   [
+    0.3,
+    "scratch"
+   ],
+   [
+    0.8,
+    "scratch"
+   ],
+   [
+    1.35,
+    "scratch"
+   ],
+   [
+    1.9,
+    "scratch"
+   ],
+   [
+    2.6,
+    "chime"
+   ]
+  ],
+  "tear-off-coupon": [
+   [
+    2.5,
+    "scratch"
+   ],
+   [
+    3.7,
+    "boing"
+   ],
+   [
+    4.8,
+    "scratch"
+   ]
+  ],
+  "naughty-submit-button": [
+   [
+    1.65,
+    "boing"
+   ],
+   [
+    2.15,
+    "boing"
+   ],
+   [
+    2.7,
+    "boing"
+   ],
+   [
+    3.2,
+    "boing"
+   ],
+   [
+    3.7,
+    "boing"
+   ],
+   [
+    4.2,
+    "boing"
+   ],
+   [
+    4.75,
+    "boing"
+   ],
+   [
+    8.15,
+    "click"
+   ],
+   [
+    8.2,
+    "ding"
+   ]
+  ]
+ },
+ "payoff": 6.28,
+ "pay_y": 1080,
+ "tiles": {
+  "hold-to-confirm-button": 7.0,
+  "decoy-shuffle-button": 7.2,
+  "scratch-card-reveal": 4.5,
+  "tear-off-coupon": 7.8,
+  "naughty-submit-button": 1.6
+ },
+ "type_at": 1.4,
+ "phone": [
+  520,
+  1092,
+  540,
+  1020,
+  -1.5
+ ]
+}

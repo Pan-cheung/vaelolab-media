@@ -34,6 +34,7 @@ SHOP = {  # fictional shop name, headline, line, then footer rows; say in the ca
 DEC14 = ('magnetic-button', 'timing-ring-button', 'rube-goldberg-form', 'orbit-radio-buttons', 'awkward-slider')
 DEC4 = ('depth-tilt-card', 'anamorphic-offer-card', 'puzzle-unlock-button', 'pixel-crate-reveal', 'cloth-unveil-card')
 shop, h1, sub, z, DUR = SHOP[slug]
+TOFF = float(os.environ.get('TOFF', 0)); DUR += TOFF   # TOFF delays the tear off actions so they land on the voice (Dec 15)
 if slug == 'tear-off-coupon': W, H, D = 400, 840, 1.95   # the coupon needs a wider phone, with side room for the stub
 ISO = """([shop,h1,sub]) => {
   const st = document.querySelector('figure.lab-stage'); st.querySelectorAll('figcaption').forEach(e => e.remove());
@@ -101,7 +102,7 @@ def main(p):
         up(); go(280, 570, .5)
     elif slug.startswith('tear'):
         b = bx('.tc-stub'); x, y = b['x'] + b['width'] / 2, b['y'] + b['height'] * .6
-        go(x, y, .5); at(.8); dn(); go(x + 3, y + 66, .9); at(2.1); up(); at(2.9); go(x, y, .25); dn(); go(x + 4, y + 78, .9); at(4.3); go(x + 4, y + 160, .35); M['torn'] = round(time.time() - t0, 2); up(); at(5.2); go(350, 720, .4)
+        o = TOFF; go(x + 70, y + 150, .2); go(x, y, .5 + o); at(.8 + o); dn(); go(x + 3, y + 66, .9); at(2.1 + o); up(); at(2.9 + o); go(x, y, .25); dn(); go(x + 4, y + 78, .9); at(4.3 + o); go(x + 4, y + 160, .35); M['torn'] = round(time.time() - t0, 2); up(); at(5.2 + o); go(350, 720, .4)
     elif slug.startswith('decoding'):
         go(*c('#dc-in'), .4); tap(); go(250, 520, .4); at(.6)
         for ch in 'Sunday brunch': pg.keyboard.type(ch); pg.wait_for_timeout(190)
