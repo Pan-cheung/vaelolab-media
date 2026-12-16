@@ -1,0 +1,440 @@
+{
+ "slug": "top5-boxes",
+ "dir": "/home/claude/w/v16",
+ "fonts": "/home/claude/vaelolab/_build/fonts",
+ "vo": "/home/claude/vaelolab-media/social/2026-12/vo-top5-boxes.mp3",
+ "words": [
+  [
+   0.067,
+   1.004,
+   "This gift card"
+  ],
+  [
+   1.016,
+   1.864,
+   "cracks in gold!"
+  ],
+  [
+   2.299,
+   3.214,
+   "5 boring boxes"
+  ],
+  [
+   3.225,
+   4.118,
+   "on a shop website,"
+  ],
+  [
+   4.308,
+   5.145,
+   "made fun to fill in."
+  ],
+  [
+   5.513,
+   6.138,
+   "And number one"
+  ],
+  [
+   6.194,
+   7.221,
+   "is the one you just saw."
+  ],
+  [
+   7.534,
+   8.281,
+   "Number 5."
+  ],
+  [
+   8.605,
+   9.42,
+   "The eject button."
+  ],
+  [
+   9.777,
+   10.748,
+   "Tap the gold cross,"
+  ],
+  [
+   10.915,
+   12.411,
+   "and the old search jumps out,"
+  ],
+  [
+   12.634,
+   13.415,
+   "letter by letter."
+  ],
+  [
+   13.761,
+   14.431,
+   "Type dumpling,"
+  ],
+  [
+   14.442,
+   15.725,
+   "and the menu finds it."
+  ],
+  [
+   16.06,
+   16.819,
+   "Number 4."
+  ],
+  [
+   17.154,
+   18.449,
+   "Switches that lean in."
+  ],
+  [
+   18.784,
+   19.576,
+   "Move toward one,"
+  ],
+  [
+   19.587,
+   20.982,
+   "and it previews the click."
+  ],
+  [
+   21.339,
+   22.288,
+   "Nothing changes"
+  ],
+  [
+   22.333,
+   23.069,
+   "until you tap."
+  ],
+  [
+   23.393,
+   24.096,
+   "Number 3."
+  ],
+  [
+   24.453,
+   25.893,
+   "The spy movie text box."
+  ],
+  [
+   26.239,
+   27.478,
+   "Every letter flickers in"
+  ],
+  [
+   27.489,
+   28.594,
+   "as random symbols,"
+  ],
+  [
+   28.616,
+   29.364,
+   "then settles."
+  ],
+  [
+   29.676,
+   30.58,
+   "Even a brunch booking"
+  ],
+  [
+   30.591,
+   31.674,
+   "feels like a heist."
+  ],
+  [
+   32.02,
+   32.656,
+   "Number 2."
+  ],
+  [
+   33.013,
+   34.007,
+   "The stubborn slider."
+  ],
+  [
+   34.33,
+   35.658,
+   "Try to book 12 people."
+  ],
+  [
+   36.004,
+   37.422,
+   "It stretches, bounces back,"
+  ],
+  [
+   37.79,
+   39.263,
+   "and asks big groups to call."
+  ],
+  [
+   39.609,
+   40.335,
+   "And number 1."
+  ],
+  [
+   40.692,
+   41.92,
+   "The gift card slider."
+  ],
+  [
+   42.237,
+   42.639,
+   "Rush it,"
+  ],
+  [
+   42.65,
+   43.789,
+   "and fine cracks open."
+  ],
+  [
+   44.129,
+   44.788,
+   "Wait a beat."
+  ],
+  [
+   45.134,
+   46.853,
+   "They fill with gold and fade."
+  ],
+  [
+   47.199,
+   48.694,
+   "Send this to the cafe owner"
+  ],
+  [
+   48.705,
+   50.011,
+   "selling gift cards this week."
+  ],
+  [
+   50.335,
+   51.473,
+   "Which one wins?"
+  ],
+  [
+   51.83,
+   52.444,
+   "Comment LAB,"
+  ],
+  [
+   52.6,
+   53.203,
+   "and I'll send you"
+  ],
+  [
+   53.214,
+   54.743,
+   "the code for all 5."
+  ],
+  [
+   55.167,
+   55.96,
+   "Follow for more!"
+  ]
+ ],
+ "raw": {
+  "eject-clear-input": "/home/claude/w/v16/raw-eject-clear-input.mp4",
+  "proactive-toggle-switch": "/home/claude/w/v16/raw-proactive-toggle-switch.mp4",
+  "decoding-text-input": "/home/claude/w/v16/raw-decoding-text-input.mp4",
+  "stubborn-slider": "/home/claude/w/v16/raw-stubborn-slider.mp4",
+  "kintsugi-slider": "/home/claude/w/v16/raw-kintsugi-slider.mp4"
+ },
+ "order": [
+  "eject-clear-input",
+  "proactive-toggle-switch",
+  "decoding-text-input",
+  "stubborn-slider",
+  "kintsugi-slider"
+ ],
+ "names": [
+  "The *eject* search",
+  "Switches that *lean in*",
+  "The *heist* text box",
+  "The *bouncer* slider",
+  "The *gold* gift card"
+ ],
+ "starts": [
+  7.5,
+  16.0,
+  23.35,
+  32.0,
+  39.6
+ ],
+ "send_from": 47.15,
+ "grid_from": 50.3,
+ "end": 55.1,
+ "montage": [
+  [
+   "kintsugi-slider",
+   2.0,
+   0,
+   2.2
+  ],
+  [
+   "eject-clear-input",
+   3.0,
+   2.2,
+   3.4
+  ],
+  [
+   "proactive-toggle-switch",
+   0.9,
+   3.4,
+   4.6
+  ],
+  [
+   "decoding-text-input",
+   1.2,
+   4.6,
+   5.5
+  ],
+  [
+   "stubborn-slider",
+   4.6,
+   5.5,
+   6.6
+  ],
+  [
+   "kintsugi-slider",
+   4.4,
+   6.6,
+   7.5
+  ]
+ ],
+ "cards": [
+  [
+   "This gift card *cracks in gold*",
+   0,
+   2.2
+  ],
+  [
+   "5 boring boxes, *made fun*",
+   2.2,
+   5.5
+  ],
+  [
+   "And *#1* comes back",
+   5.5,
+   7.5
+  ]
+ ],
+ "send_card": "Send this to a *gift card* seller",
+ "src": {
+  "eject-clear-input": 0,
+  "proactive-toggle-switch": 0.6,
+  "decoding-text-input": 0,
+  "stubborn-slider": 0.6,
+  "kintsugi-slider": 0
+ },
+ "act": {
+  "decoding-text-input": [
+   [
+    0.6,
+    "click"
+   ],
+   [
+    3.2,
+    "chime"
+   ],
+   [
+    5.4,
+    "whoosh"
+   ],
+   [
+    7.6,
+    "chime"
+   ]
+  ],
+  "eject-clear-input": [
+   [
+    3.45,
+    "click"
+   ],
+   [
+    3.55,
+    "whoosh"
+   ],
+   [
+    5.4,
+    "click"
+   ],
+   [
+    6.9,
+    "chime"
+   ]
+  ],
+  "proactive-toggle-switch": [
+   [
+    1.2,
+    "click"
+   ],
+   [
+    1.3,
+    "ding"
+   ],
+   [
+    3.6,
+    "click"
+   ],
+   [
+    3.7,
+    "ding"
+   ],
+   [
+    6.0,
+    "click"
+   ],
+   [
+    6.1,
+    "ding"
+   ]
+  ],
+  "kintsugi-slider": [
+   [
+    2.1,
+    "whoosh"
+   ],
+   [
+    2.45,
+    "thud"
+   ],
+   [
+    5.9,
+    "chime"
+   ]
+  ],
+  "stubborn-slider": [
+   [
+    0.85,
+    "click"
+   ],
+   [
+    4.5,
+    "boing"
+   ],
+   [
+    5.3,
+    "boing"
+   ],
+   [
+    6.3,
+    "boing"
+   ]
+  ]
+ },
+ "payoff": 2.5,
+ "pay_y": 1040,
+ "tiles": {
+  "eject-clear-input": 8.0,
+  "proactive-toggle-switch": 7.0,
+  "decoding-text-input": 8.5,
+  "stubborn-slider": 8.6,
+  "kintsugi-slider": 3.2
+ },
+ "type_at": 1.5,
+ "phone": [
+  520,
+  1092,
+  540,
+  1020,
+  -1.5
+ ]
+}
