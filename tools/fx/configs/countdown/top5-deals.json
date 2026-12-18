@@ -1,0 +1,408 @@
+{
+ "slug": "top5-deals",
+ "dir": "/home/claude/w/v18",
+ "fonts": "/home/claude/w/vaelolab/_build/fonts",
+ "vo": "/home/claude/w/v18/vo.mp3",
+ "words": [
+  [
+   0.08,
+   1.61,
+   "This coupon is a puzzle!"
+  ],
+  [
+   2.01,
+   2.81,
+   "Five ways to show"
+  ],
+  [
+   2.82,
+   3.57,
+   "a holiday deal"
+  ],
+  [
+   3.58,
+   5.0,
+   "that nobody scrolls past"
+  ],
+  [
+   5.37,
+   5.96,
+   "And number one"
+  ],
+  [
+   5.97,
+   7.17,
+   "is the puzzle you just saw"
+  ],
+  [
+   7.78,
+   8.54,
+   "Number five"
+  ],
+  [
+   8.86,
+   9.92,
+   "A weekend bread box"
+  ],
+  [
+   9.92,
+   11.09,
+   "that leans toward your thumb"
+  ],
+  [
+   11.44,
+   12.49,
+   "Twenty four dollars"
+  ],
+  [
+   12.82,
+   14.53,
+   "One tap, and it's reserved"
+  ],
+  [
+   14.87,
+   15.65,
+   "Number four"
+  ],
+  [
+   15.99,
+   16.65,
+   "A new galette"
+  ],
+  [
+   16.7,
+   18.0,
+   "under a cloth that gets shy"
+  ],
+  [
+   18.35,
+   18.71,
+   "Tug it"
+  ],
+  [
+   18.97,
+   20.2,
+   "and the cloth falls back"
+  ],
+  [
+   20.53,
+   21.09,
+   "Pull harder"
+  ],
+  [
+   21.34,
+   22.61,
+   "and the slice is yours"
+  ],
+  [
+   22.96,
+   23.68,
+   "Number three"
+  ],
+  [
+   24.02,
+   24.87,
+   "A florist offer"
+  ],
+  [
+   24.87,
+   25.76,
+   "cut into strips"
+  ],
+  [
+   26.12,
+   27.09,
+   "Nobody can read it"
+  ],
+  [
+   27.48,
+   28.29,
+   "Find the right angle"
+  ],
+  [
+   28.66,
+   29.98,
+   "and it says free delivery"
+  ],
+  [
+   30.8,
+   31.5,
+   "Number two"
+  ],
+  [
+   31.84,
+   32.67,
+   "A cafe deal"
+  ],
+  [
+   32.69,
+   33.49,
+   "locked in a crate"
+  ],
+  [
+   33.9,
+   34.57,
+   "Four taps"
+  ],
+  [
+   34.92,
+   35.39,
+   "Crack!"
+  ],
+  [
+   35.78,
+   36.63,
+   "Free cinnamon knot"
+  ],
+  [
+   36.64,
+   37.35,
+   "with your coffee"
+  ],
+  [
+   38.1,
+   38.86,
+   "And number one"
+  ],
+  [
+   39.2,
+   40.21,
+   "A bike shop coupon"
+  ],
+  [
+   40.22,
+   41.57,
+   "in six scrambled pieces"
+  ],
+  [
+   41.93,
+   42.66,
+   "Swap them home"
+  ],
+  [
+   42.87,
+   43.95,
+   "and the code pops up"
+  ],
+  [
+   44.36,
+   45.48,
+   "Fifteen percent off!"
+  ],
+  [
+   45.84,
+   47.07,
+   "Send this to the shop owner"
+  ],
+  [
+   47.19,
+   48.04,
+   "whose holiday deal"
+  ],
+  [
+   48.05,
+   49.37,
+   "sits in a plain banner"
+  ],
+  [
+   49.7,
+   50.72,
+   "Which one wins?"
+  ],
+  [
+   51.08,
+   51.7,
+   "Comment LAB"
+  ],
+  [
+   51.89,
+   52.5,
+   "and I'll send you"
+  ],
+  [
+   52.5,
+   54.15,
+   "the code for all five"
+  ],
+  [
+   54.58,
+   55.37,
+   "Follow for more!"
+  ]
+ ],
+ "raw": {
+  "depth-tilt-card": "/home/claude/w/v18/raw-depth-tilt-card.mp4",
+  "cloth-unveil-card": "/home/claude/w/v18/raw-cloth-unveil-card.mp4",
+  "anamorphic-offer-card": "/home/claude/w/v18/raw-anamorphic-offer-card.mp4",
+  "pixel-crate-reveal": "/home/claude/w/v18/raw-pixel-crate-reveal.mp4",
+  "puzzle-unlock-button": "/home/claude/w/v18/raw-puzzle-unlock-button.mp4"
+ },
+ "order": [
+  "depth-tilt-card",
+  "cloth-unveil-card",
+  "anamorphic-offer-card",
+  "pixel-crate-reveal",
+  "puzzle-unlock-button"
+ ],
+ "names": [
+  "The *leaning* box",
+  "The cloth that's *shy*",
+  "Strips that *line up*",
+  "The *crate* deal",
+  "The *puzzle* coupon"
+ ],
+ "starts": [
+  7.65,
+  14.76,
+  22.86,
+  30.7,
+  38.0
+ ],
+ "send_from": 45.74,
+ "grid_from": 49.6,
+ "end": 54.45,
+ "montage": [
+  [
+   "puzzle-unlock-button",
+   3.9,
+   0,
+   2.0
+  ],
+  [
+   "pixel-crate-reveal",
+   4.6,
+   2.0,
+   3.0
+  ],
+  [
+   "anamorphic-offer-card",
+   5.2,
+   3.0,
+   3.9
+  ],
+  [
+   "cloth-unveil-card",
+   5.0,
+   3.9,
+   4.9
+  ],
+  [
+   "depth-tilt-card",
+   1.5,
+   4.9,
+   5.6
+  ],
+  [
+   "puzzle-unlock-button",
+   4.6,
+   5.6,
+   7.65
+  ]
+ ],
+ "cards": [
+  [
+   "This coupon is a *puzzle*",
+   0,
+   1.95
+  ],
+  [
+   "5 deals nobody *scrolls past*",
+   1.95,
+   5.3
+  ],
+  [
+   "And *#1* is this coupon",
+   5.3,
+   7.65
+  ]
+ ],
+ "send_card": "Send this to a *shop owner*",
+ "src": {
+  "depth-tilt-card": 1.31,
+  "cloth-unveil-card": 0,
+  "anamorphic-offer-card": 0,
+  "pixel-crate-reveal": 1.0,
+  "puzzle-unlock-button": 0.1
+ },
+ "act": {
+  "depth-tilt-card": [
+   [
+    6.49,
+    "click"
+   ],
+   [
+    6.55,
+    "ding"
+   ]
+  ],
+  "cloth-unveil-card": [
+   [
+    2.25,
+    "whoosh"
+   ],
+   [
+    3.05,
+    "boing"
+   ],
+   [
+    5.6,
+    "whoosh"
+   ],
+   [
+    7.88,
+    "click"
+   ]
+  ],
+  "anamorphic-offer-card": [
+   [
+    5.93,
+    "chime"
+   ]
+  ],
+  "pixel-crate-reveal": [
+   [
+    1.09,
+    "click"
+   ],
+   [
+    2.48,
+    "click"
+   ],
+   [
+    3.88,
+    "click"
+   ],
+   [
+    5.29,
+    "thud"
+   ],
+   [
+    5.35,
+    "chime"
+   ]
+  ],
+  "puzzle-unlock-button": [
+   [
+    5.1,
+    "chime"
+   ]
+  ]
+ },
+ "payoff": 5.1,
+ "tiles": {
+  "depth-tilt-card": 7.5,
+  "cloth-unveil-card": 8.5,
+  "anamorphic-offer-card": 7.0,
+  "pixel-crate-reveal": 7.0,
+  "puzzle-unlock-button": 7.0
+ },
+ "type_at": 1.5,
+ "phone": [
+  520,
+  1092,
+  540,
+  1020,
+  -1.5
+ ],
+ "pay_y": 1080
+}
