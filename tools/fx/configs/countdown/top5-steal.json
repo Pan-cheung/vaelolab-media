@@ -1,0 +1,380 @@
+{
+ "slug": "top5-steal",
+ "dir": "/home/claude/w/v21",
+ "fonts": "/home/claude/vaelolab/_build/fonts",
+ "vo": "/home/claude/w/v21/vo.wav",
+ "words": [
+  [
+   0.05,
+   0.87,
+   "This size picker"
+  ],
+  [
+   0.87,
+   1.5,
+   "has a moon!"
+  ],
+  [
+   1.93,
+   3.04,
+   "Five website ideas"
+  ],
+  [
+   3.05,
+   4.59,
+   "to steal for 2027"
+  ],
+  [
+   4.93,
+   5.5,
+   "And number one"
+  ],
+  [
+   5.56,
+   6.78,
+   "is the picker you just saw"
+  ],
+  [
+   7.12,
+   7.88,
+   "Number five"
+  ],
+  [
+   8.24,
+   8.89,
+   "A Book button"
+  ],
+  [
+   9.02,
+   10.27,
+   "that leans toward your thumb"
+  ],
+  [
+   10.62,
+   11.09,
+   "Tap it"
+  ],
+  [
+   11.21,
+   12.72,
+   "and the tune up slot is yours"
+  ],
+  [
+   14.06,
+   14.83,
+   "Number four"
+  ],
+  [
+   15.15,
+   16.09,
+   "A spice slider"
+  ],
+  [
+   16.1,
+   16.8,
+   "with a face"
+  ],
+  [
+   17.11,
+   18.44,
+   "Medium, it smiles"
+  ],
+  [
+   18.75,
+   20.36,
+   "Very hot, it blushes"
+  ],
+  [
+   20.81,
+   22.31,
+   "Fire, and it starts sweating"
+  ],
+  [
+   22.65,
+   23.4,
+   "Number three"
+  ],
+  [
+   23.75,
+   24.59,
+   "A coffee break"
+  ],
+  [
+   24.66,
+   26.05,
+   "you claim with a gold ring"
+  ],
+  [
+   26.39,
+   27.35,
+   "Tap when it lands"
+  ],
+  [
+   27.56,
+   29.32,
+   "and the free pastry is yours"
+  ],
+  [
+   29.94,
+   30.53,
+   "Number two"
+  ],
+  [
+   30.87,
+   31.76,
+   "A newsletter form"
+  ],
+  [
+   31.77,
+   32.64,
+   "with a ball machine"
+  ],
+  [
+   33.0,
+   34.26,
+   "Every answer rolls the ball"
+  ],
+  [
+   34.41,
+   35.89,
+   "and the cage lifts off Send"
+  ],
+  [
+   36.94,
+   37.76,
+   "And number one"
+  ],
+  [
+   38.09,
+   39.84,
+   "Bouquet sizes as planets"
+  ],
+  [
+   40.17,
+   40.86,
+   "Pick a size"
+  ],
+  [
+   41.05,
+   43.08,
+   "and a gold moon flies right over"
+  ],
+  [
+   44.13,
+   45.29,
+   "Send this to the florist"
+  ],
+  [
+   45.29,
+   46.02,
+   "whose order form"
+  ],
+  [
+   46.07,
+   47.08,
+   "is a plain dropdown"
+  ],
+  [
+   47.38,
+   48.54,
+   "Which one wins?"
+  ],
+  [
+   48.87,
+   49.51,
+   "Comment LAB"
+  ],
+  [
+   49.85,
+   50.42,
+   "and I'll send you"
+  ],
+  [
+   50.43,
+   52.19,
+   "the code for all five"
+  ],
+  [
+   52.64,
+   53.43,
+   "Follow for more!"
+  ]
+ ],
+ "raw": {
+  "magnetic-button": "/home/claude/w/v21/raw-magnetic-button.mp4",
+  "awkward-slider": "/home/claude/w/v21/raw-awkward-slider.mp4",
+  "timing-ring-button": "/home/claude/w/v21/raw-timing-ring-button.mp4",
+  "rube-goldberg-form": "/home/claude/w/v21/raw-rube-goldberg-form.mp4",
+  "orbit-radio-buttons": "/home/claude/w/v21/raw-orbit-radio-buttons.mp4"
+ },
+ "order": [
+  "magnetic-button",
+  "awkward-slider",
+  "timing-ring-button",
+  "rube-goldberg-form",
+  "orbit-radio-buttons"
+ ],
+ "names": [
+  "The *eager* button",
+  "The *blushing* slider",
+  "The *gold ring* break",
+  "The *ball run* form",
+  "The *orbit* picker"
+ ],
+ "starts": [
+  7.0,
+  13.95,
+  22.55,
+  29.85,
+  36.85
+ ],
+ "send_from": 44.0,
+ "grid_from": 47.3,
+ "end": 52.5,
+ "montage": [
+  [
+   "orbit-radio-buttons",
+   0,
+   0,
+   1.9
+  ],
+  [
+   "magnetic-button",
+   4.5,
+   1.9,
+   2.9
+  ],
+  [
+   "timing-ring-button",
+   2.0,
+   2.9,
+   3.9
+  ],
+  [
+   "awkward-slider",
+   7.2,
+   3.9,
+   4.9
+  ],
+  [
+   "orbit-radio-buttons",
+   6.9,
+   4.9,
+   7.0
+  ]
+ ],
+ "cards": [
+  [
+   "A *moon* size picker",
+   0,
+   1.9
+  ],
+  [
+   "5 ideas for *2027*",
+   1.9,
+   4.9
+  ],
+  [
+   "That was *#1*",
+   4.9,
+   7.0
+  ]
+ ],
+ "send_card": "Send this to a *florist*",
+ "src": {
+  "magnetic-button": 2.2,
+  "awkward-slider": 0,
+  "timing-ring-button": 0.5,
+  "rube-goldberg-form": 0.2,
+  "orbit-radio-buttons": 1.0
+ },
+ "act": {
+  "magnetic-button": [
+   [
+    5.99,
+    "click"
+   ],
+   [
+    6.05,
+    "ding"
+   ]
+  ],
+  "timing-ring-button": [
+   [
+    0.99,
+    "chime"
+   ],
+   [
+    2.19,
+    "chime"
+   ],
+   [
+    3.4,
+    "chime"
+   ],
+   [
+    4.6,
+    "chime"
+   ]
+  ],
+  "rube-goldberg-form": [
+   [
+    1.29,
+    "click"
+   ],
+   [
+    3.64,
+    "click"
+   ],
+   [
+    5.94,
+    "click"
+   ],
+   [
+    6.6,
+    "boing"
+   ]
+  ],
+  "orbit-radio-buttons": [
+   [
+    1.39,
+    "whoosh"
+   ],
+   [
+    3.4,
+    "whoosh"
+   ],
+   [
+    5.6,
+    "whoosh"
+   ],
+   [
+    7.6,
+    "whoosh"
+   ]
+  ],
+  "awkward-slider": [
+   [
+    4.73,
+    "boing"
+   ]
+  ]
+ },
+ "payoff": 7.7,
+ "pay_y": 1130,
+ "tiles": {
+  "magnetic-button": 7.6,
+  "timing-ring-button": 5.5,
+  "rube-goldberg-form": 9.0,
+  "orbit-radio-buttons": 6.0,
+  "awkward-slider": 8.0
+ },
+ "type_at": 1.4,
+ "phone": [
+  520,
+  1092,
+  540,
+  1020,
+  -1.5
+ ]
+}
