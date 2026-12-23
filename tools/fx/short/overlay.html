@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><!-- Captions as one tilted card (a whole sentence at a time) plus the follow panel. seek(t) sets every value from the clock. -->
+<style>
+@font-face{font-family:Jost;src:url(../templates/jost-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Jost,sans-serif}
+.c{position:absolute;left:64px;right:64px;top:104px;min-height:200px;padding:34px 44px 40px;background:#fff;color:#101a14;border-radius:34px;box-shadow:0 18px 50px rgba(10,20,14,.28);font-weight:800;font-size:80px;line-height:1.08;letter-spacing:-.01em;display:none;text-wrap:balance}
+.h{position:relative;display:inline-block;z-index:0;white-space:nowrap}
+.h i{position:absolute;left:-.1em;right:-.1em;bottom:.05em;height:.6em;background:#EBD269;border-radius:.16em;z-index:-1;transform-origin:left}
+#f{position:absolute;left:64px;right:64px;height:300px;border-radius:40px;background:#133621;border:4px solid #EBD269;box-shadow:0 24px 70px rgba(0,0,0,.45);display:none;padding:48px 48px}
+#logo{width:430px}#logo svg{width:100%;height:auto;display:block}#logo svg g{stroke:#F2F3EF}
+#f p{color:#F2F3EF;font-weight:600;font-size:46px;margin-top:34px;line-height:1.1}
+#b{position:absolute;right:48px;top:86px;width:290px;height:120px;border-radius:99px;background:#EBD269;color:#101a14;font-weight:800;font-size:50px;display:grid;place-items:center;border:4px solid #EBD269}
+#k{position:absolute;right:96px;top:158px;width:92px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+</style><body><div id="caps"></div>
+<div id="f"><div id="logo"></div><p>Free website ideas</p><div id="b">Follow</div><svg id="k" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.5 15 L11.5 22 L14.5 20.7 L11.6 14 L18 14 Z" fill="#fff" stroke="#101a14" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+<script>
+const C=window.CFG,box=document.getElementById('caps'),F=document.getElementById('f'),B=document.getElementById('b'),K=document.getElementById('k');
+document.getElementById('logo').innerHTML=window.LOGO;F.style.top=(C.followTop||1330)+'px';F.style.height=(C.followH||320)+'px';F.style.paddingTop=((C.followH||320)-300)/2+52+'px';B.style.top=((C.followH||320)-128)/2+'px';K.style.top=((C.followH||320)+20)/2+'px';
+const cards=C.caps.map((c,i)=>{const e=document.createElement('div');e.className='c';e.innerHTML=c.text.replace(/\*(.+?)\*/g,'<span class="h"><i></i>$1</span>');if(c.size)e.style.fontSize=c.size+'px';box.appendChild(e);return e});
+const cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);return 1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+window.seek=t=>{
+ C.caps.forEach((c,i)=>{const e=cards[i],on=t>=c.start&&t<c.end;e.style.display=on?'block':'none';if(!on)return;const u=c.start<=0?1:(t-c.start)/.26,r=i%2?1.4:-1.6;
+  e.style.transform=`translateY(${(1-ease(u))*50}px) rotate(${r}deg) scale(${.9+.1*back(u)})`;e.querySelectorAll('.h i').forEach((m,j)=>m.style.transform=`scaleX(${c.start<=0?1:ease((t-c.start-.18-j*.2)/.35)}) skewX(-6deg)`)});
+ const s=C.follow,u=(t-s)/.4,on=t>=s;F.style.display=on?'block':'none';if(!on)return;
+ F.style.transform=`translateY(${(1-back(u))*420}px)`;
+ const p=C.press-s,a=t-s,k=ease((a-.5)/(p-.6));K.style.transform=`translate(${(1-k)*160}px,${(1-k)*420}px) scale(${a>p&&a<p+.18?.82:1})`;K.style.opacity=a<.5?0:1;
+ const done=a>p+.08;B.style.transform=`scale(${a>p&&a<p+.18?.9:1})`;B.textContent=done?'Following':'Follow';B.style.background=done?'transparent':'#EBD269';B.style.color=done?'#EBD269':'#101a14';
+ document.getElementById('logo').getAnimations({subtree:true}).forEach(x=>{x.pause();x.currentTime=Math.max(0,a-.15)*1000});
+};
+</script>
