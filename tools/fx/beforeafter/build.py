@@ -16,7 +16,7 @@ with sync_playwright() as p:
     ff.stdin.close(); ff.wait(); b.close()
 # sound: quiet electric piano chords and soft interface sounds
 N = int(D * SR); m = np.zeros(N); f = np.zeros(N); rng = np.random.default_rng(3)
-def put(B, t, s, g): i = int(t * SR); j = min(N, i + len(s)); B[i:j] += g * s[:j - i]
+def put(B, t, s, g): i = min(N, int(t * SR)); j = min(N, i + len(s)); B[i:j] += g * s[:j - i]
 def ep(fr, d=2.4): t = np.arange(int(d * SR)) / SR; return (np.sin(6.2832 * fr * t) + .35 * np.sin(12.566 * fr * t) * np.exp(-t / .25)) * np.minimum(1, t / .008) * np.exp(-t / .9)
 def tap(): t = np.arange(int(.05 * SR)) / SR; return np.sin(6.2832 * 1500 * t) * np.exp(-t / .006) + rng.standard_normal(len(t)) * np.exp(-t / .003) * .4
 def pop(): t = np.arange(int(.14 * SR)) / SR; return np.sin(6.2832 * np.cumsum(420 + 500 * t / .14) / SR) * np.exp(-t / .04)
