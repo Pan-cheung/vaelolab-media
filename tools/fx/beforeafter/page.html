@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8"><!-- Phone website before and after Reel. seek(t) sets every value from the clock. Marrow Lane Bakery is made up. -->
+<style>
+@font-face{font-family:Jost;src:url(FX/templates/jost-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:#E9E7E1;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#161616}
+#cap{position:absolute;left:0;right:0;top:0;height:318px;z-index:9;background:linear-gradient(#E9E7E1 84%,rgba(233,231,225,0));display:flex;align-items:center;justify-content:center;padding:70px 80px 20px;text-align:center;font:600 58px/1.16 Jost;letter-spacing:-.01em;text-wrap:balance}
+#cap b{font-weight:600;color:#1d6b43}
+.ph{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;border-radius:54px;box-shadow:0 0 0 3px #3a3a3c,0 0 0 11px #111,0 34px 60px rgba(30,25,15,.32)}
+.scr{position:absolute;inset:0;border-radius:54px;overflow:hidden;background:#fff}
+.st{position:absolute;left:0;right:0;top:0;height:50px;background:#fff;z-index:6;font-size:16px;font-weight:600;display:flex;justify-content:space-between;padding:17px 30px 0 44px}
+.st svg{height:13px}.isl{position:absolute;left:50%;top:11px;width:108px;height:31px;margin-left:-54px;border-radius:20px;background:#000}
+.bar{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(248,248,248,.97);border-top:1px solid #d9d9d9;z-index:6}
+.bar span{position:absolute;left:18px;right:18px;top:10px;height:42px;border-radius:13px;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.13);display:grid;place-items:center;font-size:15px;color:#222}
+.bar i{position:absolute;left:50%;bottom:8px;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:#111}
+.view{position:absolute;left:0;right:0;top:50px;height:710px;overflow:hidden}.pg{position:absolute;left:0;right:0;top:0;background:#fbf8f3}
+.hd{height:60px;display:flex;align-items:center;justify-content:center;font:italic 600 23px Georgia,serif;color:#4a3022;background:#fbf8f3;position:relative}.hd u{position:absolute;right:20px;top:21px;width:23px;height:17px;border-top:2px solid #4a3022;border-bottom:2px solid #4a3022}.hd u:after{content:"";position:absolute;left:0;right:0;top:5.5px;height:2px;background:#4a3022}
+.hero{position:relative;height:650px;overflow:hidden;background:#2a1a10}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}.sh{position:absolute;inset:0}
+.old{position:absolute;left:24px;right:24px;top:220px;text-align:center;color:#fff}.old h1{font:italic 400 44px/1.1 Georgia,serif}.old p{font:italic 400 18px Georgia,serif;margin-top:12px}
+.lm{position:absolute;left:125px;top:392px;width:140px;height:44px;border:1px solid #fff;color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:.16em}
+.dots{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#fff;letter-spacing:6px;font-size:13px}
+.new h1{position:absolute;left:22px;right:22px;top:318px;color:#fff;font:700 33px/1.13 Inter,Arial;letter-spacing:-.02em}.new p{position:absolute;left:22px;top:474px;color:#fff;font-size:17px;opacity:.92}
+.hrs{position:absolute;left:16px;right:16px;top:16px;background:#fff;border-radius:16px;padding:15px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.hrs b{font-size:21px;display:flex;align-items:center;gap:10px}.hrs b i{width:12px;height:12px;border-radius:50%;background:#1f9d55}.hrs small{display:block;font-size:15.5px;color:#555;margin-top:5px}
+.bt{position:absolute;top:530px;height:62px;width:173px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:19px}.bt svg{width:21px}
+.b1{left:16px;background:#fff;color:#161616}.b2{right:16px;background:#1d6b43;color:#fff}
+.sec{padding:52px 28px;text-align:center;color:#5b463a}.sec h2{font:italic 400 32px Georgia,serif;color:#4a3022;margin-bottom:16px}.sec p{font-size:15.5px;line-height:1.7}.sec img{width:100%;height:240px;object-fit:cover;margin-top:26px;display:block}
+.ft{background:#4a3022;color:#e7d9cd;text-align:center;padding:44px 24px 46px;font-size:14px;line-height:2}.ft em{font:italic 600 22px Georgia,serif;display:block;color:#fff;margin-bottom:8px}
+.pop{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:4}.pop div{position:absolute;left:30px;right:30px;top:190px;background:#fff;padding:44px 24px 26px;text-align:center}.pop h3{font:italic 400 30px/1.15 Georgia,serif;color:#4a3022}.pop p{font-size:15px;color:#666;margin:12px 0 18px}.pop s{display:block;text-decoration:none;border:1px solid #ccc;height:46px;line-height:46px;text-align:left;padding-left:14px;color:#999;font-size:15px}.pop q{quotes:none;display:block;background:#4a3022;color:#fff;height:46px;line-height:46px;margin-top:10px;font-size:13px;letter-spacing:.14em}.pop a{position:absolute;right:14px;top:9px;font-size:23px;color:#777}
+#dot{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(60,60,60,.32);border:1.5px solid rgba(255,255,255,.75);z-index:7}
+.lb{position:absolute;top:356px;width:440px;text-align:center;font:600 46px Jost}
+#note{position:absolute;left:0;right:0;top:1520px;text-align:center;font:500 32px Jost;color:#6d6a62}#logo{position:absolute;left:390px;top:1590px;width:300px}#logo svg{width:100%;height:auto;display:block}
+</style><body><div id="cap"></div><div class="lb" id="l1" style="left:62px;color:#9a3b2b">Before</div><div class="lb" id="l2" style="left:578px;color:#1d6b43">After</div><div id="note">Marrow Lane is a made up bakery.</div><div id="logo"></div>
+<script>
+const tel='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .700-.2 1z"/></svg>',pin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.200 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>';
+function phone(){const e=document.createElement('div');e.className='ph';e.innerHTML=`<div class="scr"><div class="st"><span>3:40</span><div class="isl"></div><svg viewBox="0 0 60 14" fill="#111"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><rect x="32" y="1.500" width="23" height="11" rx="3.500" fill="none" stroke="#111"/><rect x="34" y="3.500" width="15" height="7" rx="2"/><rect x="56.500" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="view"><div class="pg"><div class="hd">Marrow Lane<u></u></div><div class="hero"><img src="hero.jpg"><div class="sh"></div><div class="old"><h1>Welcome to our website</h1><p>Where passion meets pastry</p></div><div class="lm">LEARN MORE</div><div class="dots">●○○○</div>
+<div class="new"><h1>Fresh pastry and sourdough in Riverside, baked every morning</h1><p>14 Marrow Lane, beside the library</p></div><div class="hrs"><b><i></i>Open now until 6 pm</b><small>Tuesday to Sunday, 7 am to 6 pm</small></div><div class="bt b1">${tel}Call</div><div class="bt b2">${pin}Directions</div></div>
+<div class="sec"><h2>Our story</h2><p>It all began with a dream and a wooden spoon. For us, baking is more than a craft. It is a journey, a passion and a way of life that we are proud to share with you.</p><img src="shop.jpg"></div><div class="sec" style="padding-top:10px"><h2>Our values</h2><p>Quality. Community. Tradition. We believe that every loaf tells a story, and that every story deserves to be told.</p><img src="story.jpg"></div>
+<div class="ft"><em>Marrow Lane</em>For opening hours, see our Facebook page<br>Home &nbsp; Story &nbsp; Values &nbsp; Contact</div></div>
+<div class="pop"><div><a>✕</a><h3>Join our newsletter!</h3><p>Be the first to hear our news.</p><s>Your email address</s><q>SIGN ME UP</q></div></div></div><div class="bar"><span>marrowlanebakery.example</span><i></i></div></div>`;document.body.appendChild(e);const q=s=>e.querySelector(s);
+return{e,q,set(o){const E=q('.scr');q('.pg').style.transform=`translateY(${-(o.y||0)}px)`;const P=q('.pop');P.style.opacity=o.pop;P.style.display=o.pop>0?'block':'none';q('.pop div').style.transform=`translateY(${(1-o.pop)*60}px)`;
+q('.old').style.opacity=1-o.a;q('.old').style.transform=`translateY(${-o.a*30}px)`;q('.new').style.opacity=o.a2??o.a;q('.new').style.transform=`translateY(${(1-(o.a2??o.a))*36}px)`;q('.dots').style.opacity=1-o.a;
+q('.sh').style.background=`linear-gradient(rgba(20,10,4,${.42-.3*o.a}) 0,rgba(20,10,4,${.42-.2*o.a}) 38%,rgba(20,10,4,${.42+.42*o.a}) 78%)`;
+q('.hrs').style.opacity=Math.min(1,o.h*1.6);q('.hrs').style.transform=`translateY(${(1-o.h)*-110}px)`;
+q('.lm').style.opacity=1-Math.min(1,o.b*2.2);q('.lm').style.transform=`translateY(${o.a*150}px)`;[['.b1',-1],['.b2',1]].forEach(([s,d])=>{q(s).style.opacity=Math.min(1,o.b*2);q(s).style.transform=`translate(${-d*(1-o.b)*70}px,${(1-o.b)*26}px) scale(${.75+.25*o.b})`})},
+place(s,x,y){e.style.transform=`translate(${x}px,${y}px) scale(${s})`}}}
+const M=phone(),B=phone(),dot=document.createElement('div');dot.id='dot';M.q('.scr').appendChild(dot);document.getElementById('logo').innerHTML=window.LOGO;
+const cl=x=>Math.max(0,Math.min(1,x)),io=(t,a,b)=>{const x=cl((t-a)/(b-a));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out=(t,a,d)=>1-Math.pow(1-cl((t-a)/d),3);
+const C=[[0,3.5,"It's 3:40. Your customer wants to know one thing."],[3.5,4.5,"Are you open?"],[4.5,6.05,"She closes the popup."],[6.05,7.85,"Scrolls past the welcome."],[7.85,9.05,"Past your story."],[9.05,11.2,"Still no hours, so she leaves."],[11.2,13.6,"Here's the same site with <b>four fixes.</b>"],[13.6,15.6,"<b>1.</b> Lose the popup."],[15.6,18.9,"<b>2.</b> Say what you sell and where, in one line."],[18.9,21.75,"<b>3.</b> Put today's hours right at the top."],[21.75,25.1,"<b>4.</b> Make Call and Directions the biggest buttons."],[25.1,27.2,"Same photo, same bakery."],[27.2,29.6,"Now the answer is on the first screen."],[29.6,99,"Save this, then open your own site on your phone."]];
+const cap=document.getElementById('cap');let last=-1;
+// camera keys: time, scale; the top of the phone stays at frame y 330 so nothing slides under the captions
+const K=[[0,1.72],[15.5,1.72],[16.3,1.95],[19,1.95],[19.8,2.1],[21.8,2.1],[22.6,1.72]];
+const MAX=()=>M.q('.pg').offsetHeight-710;
+window.seek=t=>{const i=C.findIndex(c=>t>=c[0]&&t<c[1]);if(i!==last){cap.innerHTML='<div>'+C[i][2]+'</div>';last=i}
+ let k=0;while(k<K.length-1&&t>=K[k+1][0])k++;const n=K[Math.min(k+1,K.length-1)],u=n===K[k]?0:io(t,K[k][0],n[0]);let s=K[k][1]+(n[1]-K[k][1])*u;
+ const fixed=t>=11.0,pop=fixed?1-out(t,14.75,.3):out(t,2.05,.35)-out(t,5.25,.25);
+ const y=fixed?0:190*io(t,.15,1.1)+460*io(t,6.15,7.2)+430*io(t,7.95,8.8)+(MAX()-1080)*io(t,9.1,9.9);
+ M.set({y,pop:cl(pop),a:out(t,16.5,.5),h:out(t,20.1,.55),b:out(t,22.9,.55)});
+ const sp=io(t,25.05,25.75);const leave=io(t,10.45,10.95)-io(t,11.0,11.6);
+ let X=540-195*s,Y=330+leave*1750;const s2=1.2;const S=s+(s2-s)*sp;
+ // side by side: M becomes the After phone on the right, B is the untouched Before phone
+ M.place(S,X+(800-195*s2-X)*sp,Y+(446-Y)*sp);B.set({y:0,pop:1,a:0,h:0,b:0});B.place(s2,280-195*s2-620*(1-sp),446);B.e.style.display=sp>0?'block':'none';
+ ['l1','l2'].forEach(j=>document.getElementById(j).style.opacity=out(t,25.6,.3));document.getElementById('note').style.opacity=out(t,25.8,.3);
+ const L=document.getElementById('logo');L.style.opacity=t>29.5?1:0;L.getAnimations({subtree:true}).forEach(x=>{x.pause();x.currentTime=Math.max(0,t-29.6)*1000});
+ // finger
+ let dx=300,dy=560,o=0,sc=1;if(t>4.6&&t<5.5){const m=io(t,4.6,5.1);dx=250+90*m;dy=560-(560-256)*m;o=1;sc=t>5.15?.8:1}
+ [[.05,1.1],[6.1,7.2],[7.9,8.8],[9.05,9.9]].forEach(([a,b])=>{if(t>=a&&t<b){const m=io(t,a,a+.55);dx=290;dy=600-330*m;o=1-cl((t-a-.5)/.25)}});if(t>10.3&&t<10.95){dx=195;dy=835-560*io(t,10.35,10.9);o=1}
+ if(t>14.3&&t<15.0){dx=340;dy=256;o=1;sc=t>14.65?.8:1}
+ dot.style.opacity=o;dot.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;};
+</script>
